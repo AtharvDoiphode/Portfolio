@@ -33,7 +33,7 @@ test("dry run lists the changed keys, shows old vs new and writes nothing", asyn
   assert.equal(r.old.links[0].name, "ProductMotion AI");
   assert.deepEqual(r.next.stats.map((s) => s.value), ["8.28", "8", "2", "3"]);
   assert.equal(r.next.skills.length, 6);
-  assert.deepEqual(r.next.links.map((l) => l.name), ["GitHub", "LinkedIn", "NailedItBro", "Rulio", "Kiko Knows", "Moneyville"]);
+  assert.deepEqual(r.next.links.map((l) => l.name), ["GitHub", "LinkedIn", "NailedItBro", "NailedItBro Instagram", "Rulio", "Moneyville"]);
   assert.deepEqual(doc, oldDoc()); // untouched
 });
 
@@ -56,10 +56,11 @@ test("real run replaces only the synced keys; a second run is a no-op", async ()
   assert.equal(mem.writes(), 1);
 });
 
-test("seed links are all https and none point to retired accounts", () => {
+test("seed links are clean https URLs and none point to retired accounts", () => {
   for (const l of seed.links) {
     assert.ok(l.href.startsWith("https://"), l.name);
-    assert.doesNotMatch(l.href + l.name, /instagram|productmotion|weblinq|johnfitness/i, l.name);
+    assert.doesNotMatch(l.href + l.name, /productmotion|weblinq|johnfitness|youtube/i, l.name);
+    assert.doesNotMatch(l.href, /[?&](utm_\w+|si|bqrl|jplx)=/i, `${l.name} has a tracking param`);
   }
 });
 

@@ -6,7 +6,7 @@ export function FindMe({ links }: { links: SiteData["links"] }) {
     <section data-screen-label="09 Find me" className="on-dark relative z-[9] bg-navy px-[clamp(20px,5vw,72px)] pb-[clamp(96px,11vw,160px)] text-paper">
       <div className="wrap">
         <Reveal as="h3" className="m-0 mb-6 font-mono text-[13px] font-normal tracking-[0.06em] text-mute-d">FIND ME</Reveal>
-        <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))]">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {links.map((l, i) => (
             <Reveal
               as="a"

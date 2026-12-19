@@ -37,10 +37,10 @@ export const settings = {
   links: [
     { g: "GH", hue: -1, name: "GitHub", sub: "Code and projects", href: "https://github.com/AtharvDoiphode" },
     { g: "in", hue: 250, name: "LinkedIn", sub: "Experience and updates", href: "https://linkedin.com/in/atharv-doiphode-07045125a" },
-    { g: "↗", hue: 25, name: "NailedItBro", sub: "Studio I co-founded", href: "https://www.naileditbro.com" },
-    { g: "YT", hue: 300, name: "Rulio", sub: "YouTube · animated stories", href: "https://youtube.com/@rulio.stories" },
-    { g: "YT", hue: 85, name: "Kiko Knows", sub: "YouTube · fun facts", href: "https://www.youtube.com/channel/UCbwBb0MHl037QB2C0wRJdAQ" },
-    { g: "YT", hue: 150, name: "Moneyville", sub: "YouTube · money stories", href: "https://youtube.com/@moneyville17" },
+    { g: "NB", hue: 25, name: "NailedItBro", sub: "Studio I co-founded", href: "https://www.naileditbro.com" },
+    { g: "IG", hue: 300, name: "NailedItBro Instagram", sub: "Instagram · studio updates", href: "https://www.instagram.com/nailedit.bro/" },
+    { g: "IG", hue: 85, name: "Rulio", sub: "Instagram · animated stories", href: "https://www.instagram.com/rulio.stories/" },
+    { g: "IG", hue: 150, name: "Moneyville", sub: "Instagram · money stories", href: "https://www.instagram.com/moneyville17/" },
   ],
 };
 

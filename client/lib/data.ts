@@ -288,10 +288,10 @@ export const aboutBullets = [
 export const findMe = [
   { name: "GitHub", sub: "Code and projects", g: "GH", c: "#F7F3F5", href: SITE.links.github },
   { name: "LinkedIn", sub: "Experience and updates", g: "in", c: C.blue, href: SITE.links.linkedin },
-  { name: "NailedItBro", sub: "Studio I co-founded", g: "↗", c: C.coral, href: "https://www.naileditbro.com" },
-  { name: "Rulio", sub: "YouTube · animated stories", g: "YT", c: C.lilac, href: "https://youtube.com/@rulio.stories" },
-  { name: "Kiko Knows", sub: "YouTube · fun facts", g: "YT", c: C.yellow, href: "https://www.youtube.com/channel/UCbwBb0MHl037QB2C0wRJdAQ" },
-  { name: "Moneyville", sub: "YouTube · money stories", g: "YT", c: C.green, href: "https://youtube.com/@moneyville17" },
+  { name: "NailedItBro", sub: "Studio I co-founded", g: "NB", c: C.coral, href: "https://www.naileditbro.com" },
+  { name: "NailedItBro Instagram", sub: "Instagram · studio updates", g: "IG", c: C.lilac, href: "https://www.instagram.com/nailedit.bro/" },
+  { name: "Rulio", sub: "Instagram · animated stories", g: "IG", c: C.yellow, href: "https://www.instagram.com/rulio.stories/" },
+  { name: "Moneyville", sub: "Instagram · money stories", g: "IG", c: C.green, href: "https://www.instagram.com/moneyville17/" },
 ];
 
 export const needOptions = ["Website", "App or CRM dashboard", "UI/UX design", "YouTube animation", "Something else"];
