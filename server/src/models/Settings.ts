@@ -1,4 +1,20 @@
 import { Schema, model } from "mongoose";
+import { z } from "zod";
+
+// Settings images and links: https, or a same-site path ("/x", never protocol-relative "//host").
+const url = z.string().trim().max(500).refine((v) => v === "" || /^(https:\/\/|\/(?!\/))/.test(v), "Must start with https:// or /");
+const s = (max: number) => z.string().trim().max(max).default("");
+export const settingsSchema = z.object({
+  profile: z.object({
+    name: s(80), headline: s(160), location: s(80), email: s(200),
+    photoUrl: url.default(""), introPhotoUrl: url.default(""), aboutPhotoUrl: url.default(""),
+  }),
+  services: z.array(z.object({ glyph: s(4), hue: z.number().min(0).max(360).default(25), title: s(80), short: s(80), desc: s(300) })).max(12),
+  skills: z.array(z.object({ group: s(40), items: z.array(z.string().trim().min(1).max(40)).max(20) })).max(12),
+  stats: z.array(z.object({ value: s(12), label: s(60) })).max(8),
+  links: z.array(z.object({ g: s(4), hue: z.number().min(-1).max(360).default(250), name: s(60), sub: s(80), href: url.default("") })).max(12),
+});
+
 
 const clean = {
   versionKey: false,

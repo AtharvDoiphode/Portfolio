@@ -24,10 +24,9 @@ export const heroPhrases = [
 export const introText = "Full-Stack Developer · Co-founder, NailedItBro";
 
 export const services = [
-  { n: "01", glyph: "</>", chip: C.coral, title: "Websites for businesses", short: "Websites & Apps", desc: "Fast, mobile-first sites with booking, ordering and an admin panel you can run yourself." },
-  { n: "02", glyph: "▦", chip: C.lilac, title: "Apps & CRM dashboards", short: "CRM Dashboards", desc: "Internal tools for leads, clients and income, with a private login for your team." },
-  { n: "03", glyph: "◐", chip: C.green, title: "UI/UX design", short: "UI/UX Design", desc: "Figma designs and clickable prototypes before a line of code is written." },
-  { n: "04", glyph: "▶", chip: C.yellow, title: "YouTube animation", short: "YouTube", desc: "Animated Shorts and story channels, built in code." },
+  { n: "01", glyph: "</>", chip: C.coral, title: "Full-stack web apps", short: "Web Apps", desc: "Next.js, Node and MongoDB, built and shipped." },
+  { n: "02", glyph: "▦", chip: C.green, title: "Dashboards & internal tools", short: "Dashboards", desc: "CRMs that track clients, leads and income." },
+  { n: "03", glyph: "◐", chip: C.lilac, title: "UI/UX design", short: "UI/UX", desc: "From Figma to code, pixel-true." },
 ];
 
 export const roles = [
@@ -49,13 +48,13 @@ export const barcode = [2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 1, 3, 2, 1, 4, 1, 1, 2, 1,
 
 // Only real numbers. `to` is what the counter ends on.
 export const stats = [
-  { to: 8.28, decimals: 2, suffix: "", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
-  { to: 3, decimals: 0, suffix: "", label: "full-stack apps built: SpeakUp, NailedItBro CRM and PeerLearn" },
-  { to: 30, decimals: 0, suffix: "k", label: "wireless channel samples tested in my DROO research" },
-  { to: 4, decimals: 0, suffix: "", label: "freelance clients in my first month" },
+  { to: 8.28, decimals: 2, suffix: "", label: "CGPA, B.Tech CSE" },
+  { to: 9, decimals: 0, suffix: "", label: "live sites" },
+  { to: 2, decimals: 0, suffix: "", label: "client websites" },
+  { to: 3, decimals: 0, suffix: "", label: "YouTube channels" },
 ];
 
-export const tools = ["Next.js", "React", "Node.js", "MongoDB", "TypeScript", "Python", "PyTorch", "Tailwind", "Framer Motion", "Cloudinary", "Google Flow", "Claude", "ChatGPT", "Gemini", "Figma"];
+export const tools = ["Next.js", "React", "TypeScript", "Node.js", "Express", "MongoDB", "Supabase", "Tailwind", "Framer Motion", "Figma", "Vercel", "Python"];
 export const toolDots = [C.coral, C.lilac, C.green, C.yellow];
 
 export type Category = "Websites" | "Designs" | "Client Work" | "YouTube";

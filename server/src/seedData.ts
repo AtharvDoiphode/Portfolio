@@ -13,10 +13,9 @@ export const settings = {
     aboutPhotoUrl: "",
   },
   services: [
-    { glyph: "</>", hue: 25, title: "Websites for businesses", short: "Websites & Apps", desc: "Fast, mobile-first sites with booking, ordering and an admin panel you can run yourself." },
-    { glyph: "▦", hue: 300, title: "Apps & CRM dashboards", short: "CRM Dashboards", desc: "Internal tools for leads, clients and income, with a private login for your team." },
-    { glyph: "◐", hue: 150, title: "UI/UX design", short: "UI/UX Design", desc: "Figma designs and clickable prototypes before a line of code is written." },
-    { glyph: "▶", hue: 85, title: "YouTube animation", short: "YouTube", desc: "Animated Shorts and story channels, built in code." },
+    { glyph: "</>", hue: 25, title: "Full-stack web apps", short: "Web Apps", desc: "Next.js, Node and MongoDB, built and shipped." },
+    { glyph: "▦", hue: 150, title: "Dashboards & internal tools", short: "Dashboards", desc: "CRMs that track clients, leads and income." },
+    { glyph: "◐", hue: 300, title: "UI/UX design", short: "UI/UX", desc: "From Figma to code, pixel-true." },
   ],
   // From the résumé. An item ending in "(familiar)" shows with a dashed outline on the site.
   skills: [
@@ -31,10 +30,10 @@ export const settings = {
   ],
   // Only real numbers.
   stats: [
-    { value: "8.28", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
-    { value: "3", label: "full-stack apps built: SpeakUp, NailedItBro CRM and PeerLearn" },
-    { value: "30k", label: "wireless channel samples tested in my DROO research" },
-    { value: "4", label: "freelance clients in my first month" },
+    { value: "8.28", label: "CGPA, B.Tech CSE" },
+    { value: "9", label: "live sites" },
+    { value: "2", label: "client websites" },
+    { value: "3", label: "YouTube channels" },
   ],
   links: [
     { g: "GH", hue: -1, name: "GitHub", sub: "Code and projects", href: "https://github.com/atharvdoiphode" },

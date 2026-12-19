@@ -15,7 +15,8 @@
     "smoke": "tsx scripts/smoke.ts",
     "typecheck": "tsc -p tsconfig.scripts.json",
     "sync-projects": "tsx src/sync-projects.ts",
-    "test": "node --import tsx --test \"test/**/*.test.ts\""
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "sync-settings": "tsx src/sync-settings.ts"
   },
   "dependencies": {
     "@types/cookie-parser": "^1.4.10",

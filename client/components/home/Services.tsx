@@ -8,7 +8,7 @@ export function Services({ services }: { services: SiteData["services"] }) {
         <div className="mb-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-6">
           <WordHeading text="What I do" />
           <Reveal as="p" i={1} className="m-0 max-w-[340px] text-base leading-normal text-mute-d">
-            {services.length === 4 ? "Four" : services.length} things I take on for clients, start to finish.
+            What I build.
           </Reveal>
         </div>
         <div className="flex flex-col">
