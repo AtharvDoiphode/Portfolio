@@ -26,7 +26,7 @@ function RoleWord({
   return (
     <motion.div style={{ x, y }} className={`absolute hidden md:block ${className} ${right ? "text-right" : ""}`}>
       {/* soft dark scrim so the moving background never fights the word */}
-      <span aria-hidden="true" className="pointer-events-none absolute -inset-x-20 -inset-y-14 -z-10" style={{ background: "radial-gradient(closest-side, rgb(20 17 43 / 0.75), rgb(20 17 43 / 0.4) 60%, transparent)" }} />
+      <span aria-hidden="true" className="pointer-events-none absolute -inset-x-20 -inset-y-14 -z-10" style={{ background: "radial-gradient(closest-side, rgb(20 17 43 / 0.6), rgb(20 17 43 / 0.45) 60%, transparent)" }} />
       <div className={`mb-2.5 flex items-center gap-2 font-mono text-[13px] text-mute-d ${right ? "justify-end" : ""}`}>
         {!right && <span className="size-2.5 rounded-[3px]" style={{ background: role.chip }} />}
         {role.n}
