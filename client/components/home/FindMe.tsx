@@ -1,9 +1,11 @@
 import type { SiteData } from "@/lib/site";
 import { Reveal } from "@/components/motion/Reveal";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 export function FindMe({ links }: { links: SiteData["links"] }) {
   return (
     <section data-screen-label="09 Find me" className="on-dark relative z-[9] bg-navy px-[clamp(20px,5vw,72px)] pb-[clamp(96px,11vw,160px)] text-paper">
+      <SectionBackdrop />
       <div className="wrap">
         <Reveal as="h3" className="m-0 mb-6 font-mono text-[13px] font-normal tracking-[0.06em] text-mute-d">FIND ME</Reveal>
         <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))]">

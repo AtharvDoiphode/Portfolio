@@ -57,8 +57,15 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   * { transition: none !important; }
-  .animate-marquee { animation: none !important; }
+  .animate-marquee, .float-a, .float-b, .drift { animation: none !important; }
 }
+
+/* Decorative background motion (compositor-only transforms). */
+@keyframes float-y { 50% { transform: translateY(-10px); } 0%, 100% { transform: translateY(10px); } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-18%, 22%); } }
+.float-a { animation: float-y 11s ease-in-out infinite; }
+.float-b { animation: float-y 12s ease-in-out -4s infinite; }
+.drift { animation: drift 28s ease-in-out infinite; }
 
 @layer components {
   /* Stacked sections with 32px rounded tops that overlap the section above */

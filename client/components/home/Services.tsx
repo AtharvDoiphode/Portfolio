@@ -1,9 +1,11 @@
 import type { SiteData } from "@/lib/site";
 import { Reveal, WordHeading } from "@/components/motion/Reveal";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 export function Services({ services }: { services: SiteData["services"] }) {
   return (
     <section id="services" data-screen-label="03 What I do" className="sec on-dark z-[3] bg-navy text-paper">
+      <SectionBackdrop />
       <div className="wrap">
         <div className="mb-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-6">
           <WordHeading text="What I do" />
