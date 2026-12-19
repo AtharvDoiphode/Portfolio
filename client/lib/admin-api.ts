@@ -40,7 +40,7 @@ export async function api<T = any>(method: string, path: string, body?: unknown,
 }
 
 export interface AdminProject {
-  id: string; title: string; slug: string; cat: "Websites" | "Designs" | "Client Work" | "YouTube"; status: "live" | "building" | "concept";
+  id: string; title: string; slug: string; cat: "Projects" | "Designs" | "Client Work" | "YouTube"; status: "live" | "building" | "concept";
   desc: string; long: string; tags: string[];
   liveUrl: string; liveLabel: string; codeUrl: string; codeLabel: string;
   ph: string; coverUrl: string; videoUrl: string; featured: boolean; published: boolean; order: number;

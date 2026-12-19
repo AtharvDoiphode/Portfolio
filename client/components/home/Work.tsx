@@ -14,7 +14,7 @@ const PAD = "max(clamp(20px,5vw,72px),calc((100% - 1280px)/2 + 72px))";
 export function Work() {
   const reduce = useReducedMotion();
   const { projects } = useSite();
-  const [tab, setTab] = useState<Category>(() => categories.find((c) => projects.some((p) => p.cat === c)) ?? "Websites");
+  const [tab, setTab] = useState<Category>(() => categories.find((c) => projects.some((p) => p.cat === c)) ?? "Projects");
   const [openId, setOpenId] = useState<string | null>(null);
   const car = useRef<HTMLDivElement>(null);
 

@@ -6,10 +6,10 @@ import { api, ApiError, type AdminProject } from "@/lib/admin-api";
 import { Button, Card, Field, MediaUpload, PageHead, Status, TagInput, Toggle, inputCls } from "@/components/admin/ui";
 import { useAdmin } from "@/components/admin/AdminShell";
 
-const CATS = ["Websites", "Designs", "Client Work", "YouTube"] as const;
+const CATS = ["Projects", "Designs", "Client Work", "YouTube"] as const;
 const STATUSES = [["live", "Live"], ["building", "In building"], ["concept", "Concept"]] as const;
 const blank: Omit<AdminProject, "id" | "slug" | "order"> = {
-  title: "", cat: "Websites", status: "live", desc: "", long: "", tags: [], liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "",
+  title: "", cat: "Projects", status: "live", desc: "", long: "", tags: [], liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "",
   ph: "", coverUrl: "", videoUrl: "", featured: false, published: false,
 };
 

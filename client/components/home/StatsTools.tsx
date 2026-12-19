@@ -18,8 +18,8 @@ export function StatsTools() {
     <section ref={ref} data-screen-label="04 Stats" className="sec z-[4] overflow-x-clip bg-blush pt-[clamp(72px,9vw,128px)] pb-[clamp(56px,6vw,88px)] text-navy" style={{ paddingLeft: 0, paddingRight: 0 }}>
       <div className="wrap grid gap-[clamp(28px,3vw,40px)] px-[clamp(20px,5vw,72px)] [grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))]">
         {stats.map((s, i) => (
-          <Reveal key={s.label} i={i} className="flex flex-col gap-2.5 border-t-2 border-navy pt-[18px]">
-            <span className="font-display text-[clamp(72px,8.6vw,136px)] font-extrabold leading-[0.85] tracking-[-0.05em] tabular-nums">
+          <Reveal key={s.label} i={i} className="@container flex flex-col gap-2.5 border-t-2 border-navy pt-[18px]">
+            <span className="font-display text-[clamp(72px,min(8.6vw,45cqi),136px)] font-extrabold leading-[0.85] tracking-[-0.05em] tabular-nums">
               {(s.to * p).toFixed(s.decimals)}
               {s.suffix}
             </span>

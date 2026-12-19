@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { projectSchema } from "../src/models/Project.js";
 
-const base = { title: "Test project", cat: "Websites" };
+const base = { title: "Test project", cat: "Projects" };
 
 test("accepts a new category and defaults status to live", () => {
   const p = projectSchema.parse({ ...base, cat: "Client Work" });
@@ -15,8 +15,8 @@ test("accepts every status", () => {
   assert.equal(projectSchema.safeParse({ ...base, status: "done" }).success, false);
 });
 
-test("rejects the old categories", () => {
-  for (const cat of ["AI Videos", "Excel", "Research"]) assert.equal(projectSchema.safeParse({ ...base, cat }).success, false, cat);
+test("rejects the old and renamed categories", () => {
+  for (const cat of ["AI Videos", "Excel", "Research", "Websites"]) assert.equal(projectSchema.safeParse({ ...base, cat }).success, false, cat);
 });
 
 test("coverUrl allows https and bundled /work/ images only", () => {

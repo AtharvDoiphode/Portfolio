@@ -1,7 +1,8 @@
 import { Schema, model } from "mongoose";
 import { z } from "zod";
 
-export const CATEGORIES = ["Websites", "Designs", "Client Work", "YouTube"] as const;
+export const CATEGORIES = ["Projects", "Designs", "Client Work", "YouTube"] as const;
+export const RENAMED_CATEGORIES: Record<string, (typeof CATEGORIES)[number]> = { Websites: "Projects" }; // sync-projects moves these
 export type Category = (typeof CATEGORIES)[number];
 export const OLD_CATEGORIES = ["AI Videos", "Excel", "Research"] as const; // retired; npm run sync-projects deletes these
 export const STATUSES = ["live", "building", "concept"] as const;

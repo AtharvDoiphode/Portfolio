@@ -25,15 +25,16 @@ const existing = (): StoredProject[] => [
   { id: "4", slug: "personal-habit-tracker", title: "Personal habit tracker", cat: "Excel" },
   { id: "5", slug: "energy-aware-droo", title: "Energy-Aware DROO", cat: "Research" },
   { id: "6", slug: "my-own-thing", title: "My own thing", cat: "Designs" }, // added in /admin: must survive
+  { id: "7", slug: "side-site", title: "Side site", cat: "Websites" }, // added in /admin under the old name: moves to Projects
 ];
 
 test("dry run reports inserts, updates and deletes but writes nothing", async () => {
   const mem = memoryStore(existing());
   const r = await syncProjects(mem.store, seed, { dryRun: true });
   assert.deepEqual(mem.writes, []);
-  assert.equal(mem.rows().length, 6);
+  assert.equal(mem.rows().length, 7);
   assert.equal(r.inserted.length, seed.length - 1);
-  assert.deepEqual(r.updated, ["PeerLearn"]);
+  assert.deepEqual(r.updated, ["PeerLearn", "Side site (Websites → Projects)"]);
   assert.deepEqual(r.deleted.sort(), ["CutPro (Websites)", "Energy-Aware DROO (Research)", "John's Journey (AI Videos)", "Personal habit tracker (Excel)"]);
 });
 
@@ -41,8 +42,10 @@ test("real run upserts by slug, deletes only retired projects, keeps others", as
   const mem = memoryStore(existing());
   await syncProjects(mem.store, seed);
   const titles = mem.rows().map((r) => r.title);
-  assert.equal(mem.rows().length, seed.length + 1);
+  assert.equal(mem.rows().length, seed.length + 2);
   assert.ok(titles.includes("My own thing"));
+  assert.equal(mem.rows().find((r) => r.slug === "side-site")!.cat, "Projects");
+  assert.equal(mem.rows().find((r) => r.slug === "peerlearn")!.cat, "Projects");
   assert.ok(!titles.includes("CutPro"));
   assert.equal(mem.rows().find((r) => r.slug === "peerlearn")!.desc, peerlearn.desc);
   // running again changes nothing

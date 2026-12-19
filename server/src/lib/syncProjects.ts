@@ -1,4 +1,4 @@
-import { OLD_CATEGORIES } from "../models/Project.js";
+import { OLD_CATEGORIES, RENAMED_CATEGORIES } from "../models/Project.js";
 import type { SeedProject } from "../seedData.js";
 import { slugify } from "./slug.js";
 
@@ -6,7 +6,7 @@ import { slugify } from "./slug.js";
 export interface ProjectStore {
   list(): Promise<StoredProject[]>;
   insert(docs: (SeedProject & { slug: string; order: number; published: boolean })[]): Promise<void>;
-  update(id: string, set: Partial<SeedProject> & { order: number }): Promise<void>;
+  update(id: string, set: Partial<SeedProject> & { order?: number }): Promise<void>;
   remove(ids: string[]): Promise<void>;
 }
 export type StoredProject = Omit<Partial<SeedProject>, "cat"> & { id: string; slug: string; title: string; cat: string; order?: number }; // cat may be a retired one
@@ -56,6 +56,13 @@ export async function syncProjects(store: ProjectStore, seed: SeedProject[], { d
   }
 
   const doomed = existing.filter((p) => !seedSlugs.has(p.slug) && isRetired(p));
+  // Projects you added in /admin under a renamed category (e.g. Websites) move to the new name.
+  for (const p of existing) {
+    const to = RENAMED_CATEGORIES[p.cat];
+    if (!to || seedSlugs.has(p.slug) || isRetired(p)) continue;
+    result.updated.push(`${p.title} (${p.cat} → ${to})`);
+    if (!dryRun) await store.update(p.id, { cat: to });
+  }
   result.deleted = doomed.map((p) => `${p.title} (${p.cat})`);
   if (!dryRun) {
     if (toInsert.length) await store.insert(toInsert);

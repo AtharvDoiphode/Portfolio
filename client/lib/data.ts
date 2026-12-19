@@ -48,17 +48,17 @@ export const barcode = [2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 1, 3, 2, 1, 4, 1, 1, 2, 1,
 
 // Only real numbers. `to` is what the counter ends on.
 export const stats = [
-  { to: 8.28, decimals: 2, suffix: "", label: "CGPA, B.Tech CSE" },
-  { to: 9, decimals: 0, suffix: "", label: "live sites" },
-  { to: 2, decimals: 0, suffix: "", label: "client websites" },
-  { to: 3, decimals: 0, suffix: "", label: "YouTube channels" },
+  { to: 8.28, decimals: 2, suffix: "", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
+  { to: 9, decimals: 0, suffix: "", label: "live sites shipped: SpeakUp, NailedItBro CRM, RepoMap and more" },
+  { to: 2, decimals: 0, suffix: "", label: "client websites live: VCONAGRO and Aamrai" },
+  { to: 3, decimals: 0, suffix: "", label: "YouTube channels I run: Rulio, Kiko Knows, Moneyville" },
 ];
 
 export const tools = ["Next.js", "React", "TypeScript", "Node.js", "Express", "MongoDB", "Supabase", "Tailwind", "Framer Motion", "Figma", "Vercel", "Python"];
 export const toolDots = [C.coral, C.lilac, C.green, C.yellow];
 
-export type Category = "Websites" | "Designs" | "Client Work" | "YouTube";
-export const categories: Category[] = ["Websites", "Designs", "Client Work", "YouTube"];
+export type Category = "Projects" | "Designs" | "Client Work" | "YouTube";
+export const categories: Category[] = ["Projects", "Designs", "Client Work", "YouTube"];
 
 export type Status = "live" | "building" | "concept";
 export const statusMeta: Record<Status, { label: string; dot: string }> = {
@@ -69,7 +69,7 @@ export const statusMeta: Record<Status, { label: string; dot: string }> = {
 
 const stripe = (a: string, b: string) => `repeating-linear-gradient(135deg,${a} 0 1px,${b} 1px 10px)`;
 export const covers: Record<Category, string> = {
-  Websites: stripe("#E9C9B9", "#F2D9CC"), // coral
+  Projects: stripe("#E9C9B9", "#F2D9CC"), // coral
   Designs: stripe("#D5C8F0", "#E3D9F6"), // lilac
   "Client Work": stripe("#BFE3CB", "#D3EDDB"), // green
   YouTube: stripe("#EADBA6", "#F2E7BF"), // yellow
@@ -114,56 +114,56 @@ export const withDefaultCover = (p: Project): Project => {
 // Mirrors server/src/seedData.ts (featured first inside each tab is applied in lib/site.ts).
 export const projects: Project[] = [
   {
-    id: "speakup-ai-english-tutor", cat: "Websites", status: "live", title: "SpeakUp: AI English Tutor", featured: true,
+    id: "speakup-ai-english-tutor", cat: "Projects", status: "live", title: "SpeakUp: AI English Tutor", featured: true,
     desc: "AI tutor that corrects grammar while you speak.",
     long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
     tags: ["Next.js", "Node.js", "MongoDB", "AI"], ph: "app screenshot",
     links: [],
   },
   {
-    id: "naileditbro-crm", cat: "Websites", status: "live", title: "NailedItBro CRM", featured: true, coverUrl: "/work/crm.png",
+    id: "naileditbro-crm", cat: "Projects", status: "live", title: "NailedItBro CRM", featured: true, coverUrl: "/work/crm.png",
     desc: "Internal CRM for leads, clients and income.",
     long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
     tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ph: "dashboard screenshot",
     links: [],
   },
   {
-    id: "naileditbro-website", cat: "Websites", status: "live", title: "NailedItBro website", coverUrl: "/work/nailedit.png",
+    id: "naileditbro-website", cat: "Projects", status: "live", title: "NailedItBro website", coverUrl: "/work/nailedit.png",
     desc: "Studio site for the agency I co-founded.",
     long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
     tags: ["Next.js", "Framer Motion", "Branding"], ph: "site screenshot",
     links: [{ label: "Visit site", href: "https://naileditbro.com" }],
   },
   {
-    id: "repomap", cat: "Websites", status: "live", title: "RepoMap",
+    id: "repomap", cat: "Projects", status: "live", title: "RepoMap",
     desc: "Visual map of any GitHub repo.",
     long: "Visual map of any GitHub repo.",
     tags: ["Next.js", "GitHub API", "Vercel"], ph: "repo map screenshot",
     links: [{ label: "Visit site", href: "https://repomap-eta.vercel.app" }],
   },
   {
-    id: "ai-thumbnail-generator", cat: "Websites", status: "live", title: "AI Thumbnail Generator",
+    id: "ai-thumbnail-generator", cat: "Projects", status: "live", title: "AI Thumbnail Generator",
     desc: "Generates YouTube thumbnails from a prompt.",
     long: "Generates YouTube thumbnails from a prompt.",
     tags: ["Python", "AI"], ph: "generated thumbnail",
     links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/ai-thumbnail-generator" }],
   },
   {
-    id: "peerlearn", cat: "Websites", status: "live", title: "PeerLearn",
+    id: "peerlearn", cat: "Projects", status: "live", title: "PeerLearn",
     desc: "Real-time learning rooms with chat and video.",
     long: "Socket.IO chat, WebRTC video calls and JWT auth on MongoDB.",
     tags: ["Socket.IO", "WebRTC", "JWT", "MongoDB"], ph: "session room screenshot",
     links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/peerlearn" }],
   },
   {
-    id: "weather-now", cat: "Websites", status: "live", title: "Weather Now",
+    id: "weather-now", cat: "Projects", status: "live", title: "Weather Now",
     desc: "Live weather app with a Gradio UI.",
     long: "Live weather app with a Gradio UI.",
     tags: ["Python", "Gradio", "API"], ph: "app screenshot",
     links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/weather-now-gradio-app" }],
   },
   {
-    id: "carto", cat: "Websites", status: "building", title: "Carto",
+    id: "carto", cat: "Projects", status: "building", title: "Carto",
     desc: "Multi-stop trip planner with group expense split.",
     long: "Multi-stop trip planner with group expense split.",
     tags: ["MERN", "Maps"], ph: "in progress",
@@ -219,7 +219,7 @@ export const projects: Project[] = [
     links: [],
   },
   {
-    id: "stickman-video-engine", cat: "YouTube", status: "building", title: "Stickman Video Engine",
+    id: "stickman-video-engine", cat: "Projects", status: "building", title: "Stickman Video Engine",
     desc: "Renders stickman videos from a written script.",
     long: "Renders stickman videos from a written script.",
     tags: ["Node.js", "Video", "Automation"], ph: "rendered frame",

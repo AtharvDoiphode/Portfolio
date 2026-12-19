@@ -47,7 +47,8 @@ function fromApi(json: any): SiteData | null {
   const s = json?.settings;
   if (!s) return null; // database not seeded yet
   const base = fallbackSite();
-  const projects: Project[] = (json.projects ?? []).filter((p: any) => categories.includes(p.cat)).map((p: any) => {
+  const projects: Project[] = (json.projects ?? []).map((p: any) => (p.cat === "Websites" ? { ...p, cat: "Projects" } : p)) // renamed category
+    .filter((p: any) => categories.includes(p.cat)).map((p: any) => {
     const links = [] as Project["links"];
     if (safeHref(p.liveUrl)) links.push({ label: p.liveLabel || (/^https?:/.test(p.liveUrl) ? "Visit site" : "Learn more"), href: p.liveUrl });
     if (safeHref(p.codeUrl)) links.push({ label: p.codeLabel || "View code", href: p.codeUrl });

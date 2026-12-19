@@ -66,14 +66,14 @@ if (r.status !== 200) { console.log("\nCan't continue without login."); process.
 r = await call("GET", "/api/auth/me");
 ok("session cookie works", r.status === 200);
 
-r = await call("POST", "/api/admin/projects", { title: "Smoke test project", cat: "Websites", desc: "temp", published: true });
+r = await call("POST", "/api/admin/projects", { title: "Smoke test project", cat: "Projects", desc: "temp", published: true });
 ok("create project", r.status === 201, r.json?.error);
 const id = r.json?.id;
 
 r = await call("GET", "/api/site");
 ok("published project appears on public API", Boolean(r.json?.projects?.some((p: any) => p.id === id)));
 
-r = await call("PUT", `/api/admin/projects/${id}`, { title: "Smoke test project", cat: "Websites", desc: "edited", published: false });
+r = await call("PUT", `/api/admin/projects/${id}`, { title: "Smoke test project", cat: "Projects", desc: "edited", published: false });
 ok("edit + unpublish project", r.status === 200 && r.json?.published === false);
 
 r = await call("GET", "/api/site");

@@ -144,7 +144,7 @@ export default function SettingsPage() {
               render={(s, set) => (
                 <>
                   <input aria-label="Number" placeholder="30k" value={s.value} maxLength={12} onChange={(e) => set({ value: e.target.value })} className={`${smallInputCls} w-28 font-mono font-medium`} />
-                  <input aria-label="Label" placeholder="what it counts" value={s.label} maxLength={60} onChange={(e) => set({ label: e.target.value })} className={`${smallInputCls} flex-[2_1_240px]`} />
+                  <input aria-label="Label" placeholder="what it counts" value={s.label} maxLength={80} onChange={(e) => set({ label: e.target.value })} className={`${smallInputCls} flex-[2_1_240px]`} />
                 </>
               )} />
           </>

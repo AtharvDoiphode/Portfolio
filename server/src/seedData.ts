@@ -30,10 +30,10 @@ export const settings = {
   ],
   // Only real numbers.
   stats: [
-    { value: "8.28", label: "CGPA, B.Tech CSE" },
-    { value: "9", label: "live sites" },
-    { value: "2", label: "client websites" },
-    { value: "3", label: "YouTube channels" },
+    { value: "8.28", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
+    { value: "9", label: "live sites shipped: SpeakUp, NailedItBro CRM, RepoMap and more" },
+    { value: "2", label: "client websites live: VCONAGRO and Aamrai" },
+    { value: "3", label: "YouTube channels I run: Rulio, Kiko Knows, Moneyville" },
   ],
   links: [
     { g: "GH", hue: -1, name: "GitHub", sub: "Code and projects", href: "https://github.com/atharvdoiphode" },
@@ -57,33 +57,33 @@ const none = { liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "" };
 // TODO links are left empty on purpose: fill them here (then run sync-projects) or in /admin.
 // Order matters: it is the order inside each tab, after featured projects.
 export const projects: SeedProject[] = [
-  // Websites
-  { title: "SpeakUp: AI English Tutor", cat: "Websites", status: "live", featured: true, coverUrl: "", ph: "app screenshot",
+  // Projects
+  { title: "SpeakUp: AI English Tutor", cat: "Projects", status: "live", featured: true, coverUrl: "", ph: "app screenshot",
     desc: "AI tutor that corrects grammar while you speak.",
     long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
     tags: ["Next.js", "Node.js", "MongoDB", "AI"], ...none, ...site("") /* TODO liveUrl */ },
-  { title: "NailedItBro CRM", cat: "Websites", status: "live", featured: true, coverUrl: "/work/crm.png", ph: "dashboard screenshot",
+  { title: "NailedItBro CRM", cat: "Projects", status: "live", featured: true, coverUrl: "/work/crm.png", ph: "dashboard screenshot",
     desc: "Internal CRM for leads, clients and income.",
     long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
     tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ...none /* login-only, no public link */ },
-  { title: "NailedItBro website", cat: "Websites", status: "live", featured: false, coverUrl: "/work/nailedit.png", ph: "site screenshot",
+  { title: "NailedItBro website", cat: "Projects", status: "live", featured: false, coverUrl: "/work/nailedit.png", ph: "site screenshot",
     desc: "Studio site for the agency I co-founded.",
     long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
     tags: ["Next.js", "Framer Motion", "Branding"], ...none, ...site("https://naileditbro.com") },
-  { title: "RepoMap", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "repo map screenshot",
+  { title: "RepoMap", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "repo map screenshot",
     desc: "Visual map of any GitHub repo.", long: "",
     tags: ["Next.js", "GitHub API", "Vercel"], ...none, ...site("https://repomap-eta.vercel.app") },
-  { title: "AI Thumbnail Generator", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "generated thumbnail",
+  { title: "AI Thumbnail Generator", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "generated thumbnail",
     desc: "Generates YouTube thumbnails from a prompt.", long: "",
     tags: ["Python", "AI"], ...none, ...code("https://github.com/AtharvDoiphode/ai-thumbnail-generator") },
-  { title: "PeerLearn", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "session room screenshot",
+  { title: "PeerLearn", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "session room screenshot",
     desc: "Real-time learning rooms with chat and video.",
     long: "Socket.IO chat, WebRTC video calls and JWT auth on MongoDB.",
     tags: ["Socket.IO", "WebRTC", "JWT", "MongoDB"], ...none, ...code("https://github.com/AtharvDoiphode/peerlearn") },
-  { title: "Weather Now", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "app screenshot",
+  { title: "Weather Now", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "app screenshot",
     desc: "Live weather app with a Gradio UI.", long: "",
     tags: ["Python", "Gradio", "API"], ...none, ...code("https://github.com/AtharvDoiphode/weather-now-gradio-app") },
-  { title: "Carto", cat: "Websites", status: "building", featured: false, coverUrl: "", ph: "in progress",
+  { title: "Carto", cat: "Projects", status: "building", featured: false, coverUrl: "", ph: "in progress",
     desc: "Multi-stop trip planner with group expense split.", long: "",
     tags: ["MERN", "Maps"], ...none },
   // Designs
@@ -111,7 +111,7 @@ export const projects: SeedProject[] = [
   { title: "Moneyville", cat: "YouTube", status: "live", featured: false, coverUrl: "", ph: "reel still · 9:16",
     desc: "Money stories for beginners, as animated reels.", long: "",
     tags: [], ...none, ...channel("") /* TODO liveUrl: YouTube handle unknown (Instagram: moneyville17) */ },
-  { title: "Stickman Video Engine", cat: "YouTube", status: "building", featured: false, coverUrl: "", ph: "rendered frame",
+  { title: "Stickman Video Engine", cat: "Projects", status: "building", featured: false, coverUrl: "", ph: "rendered frame",
     desc: "Renders stickman videos from a written script.", long: "",
     tags: ["Node.js", "Video", "Automation"], ...none, ...code("") /* TODO codeUrl */ },
 ];
