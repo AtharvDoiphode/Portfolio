@@ -6,6 +6,7 @@ import { heroPhrases, roles } from "@/lib/data";
 const TYPED_LABEL = heroPhrases.join(". ");
 import { useTypeCycle } from "@/components/motion/hooks";
 import { LanyardBadge } from "./LanyardBadge";
+import { HeroBackdrop } from "./HeroBackdrop";
 
 const SIDE = "clamp(24px,4vw,64px)";
 
@@ -24,6 +25,8 @@ function RoleWord({
   const right = align === "right";
   return (
     <motion.div style={{ x, y }} className={`absolute hidden md:block ${className} ${right ? "text-right" : ""}`}>
+      {/* soft dark scrim so the moving background never fights the word */}
+      <span aria-hidden="true" className="pointer-events-none absolute -inset-x-20 -inset-y-14 -z-10" style={{ background: "radial-gradient(closest-side, rgb(20 17 43 / 0.6), rgb(20 17 43 / 0.45) 60%, transparent)" }} />
       <div className={`mb-2.5 flex items-center gap-2 font-mono text-[13px] text-mute-d ${right ? "justify-end" : ""}`}>
         {!right && <span className="size-2.5 rounded-[3px]" style={{ background: role.chip }} />}
         {role.n}
@@ -61,23 +64,8 @@ export function Hero() {
 
   return (
     <section data-screen-label="01 Hero" onMouseMove={onMove} className="on-dark relative z-[1] overflow-hidden bg-navy text-paper">
-      {/* background: dot grid faded to the centre, slow glow behind the badge. First child, so all content paints above it. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_25%_at_50%_30%,#000_30%,transparent_100%)] md:[mask-image:radial-gradient(ellipse_30%_40%_at_50%_45%,#000_30%,transparent_100%)]"
-          style={{ backgroundImage: "radial-gradient(rgb(247 243 245 / 0.07) 1px, transparent 1px)", backgroundSize: "28px 28px" }}
-        />
-        <div className="absolute top-[300px] left-1/2 -translate-x-1/2 -translate-y-1/2 md:top-[45%]">
-          <motion.div
-            className="relative size-[400px] md:size-[700px]"
-            animate={reduce ? undefined : { scale: [1, 1.06, 1], x: [0, 12, 0, -12, 0], y: [0, -12, 0, 12, 0] }}
-            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <div className="absolute inset-0" style={{ background: "radial-gradient(closest-side, rgb(59 75 255 / 0.18), transparent)" }} />
-            <div className="absolute top-[62%] left-1/2 size-[55%] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(closest-side, rgb(154 162 255 / 0.10), transparent)" }} />
-          </motion.div>
-        </div>
-      </div>
+      {/* background layers. First child, so the relative content wrapper paints above it. */}
+      <HeroBackdrop />
       <div className="relative px-5 pb-9 md:h-[max(100vh,780px)] md:px-[clamp(24px,4vw,64px)] md:pb-0">
         {/* corner role words (desktop) */}
         <RoleWord role={roles[0]} factor={10} sx={sx} sy={sy} align="left" className="top-32 left-[clamp(24px,4vw,64px)]" />

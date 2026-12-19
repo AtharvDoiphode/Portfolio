@@ -1,6 +1,7 @@
 import { C, experience } from "@/lib/data";
 import type { SiteData } from "@/lib/site";
 import { Reveal, WordHeading } from "@/components/motion/Reveal";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 // Skill groups come from /admin as plain { group, items }; the icon and colour are picked here.
 const palette = [C.coral, C.lilac, C.green, C.yellow, C.blue];
@@ -16,6 +17,7 @@ const FAMILIAR = /\s*\(familiar\)\s*$/i;
 export function Experience({ skills }: { skills: SiteData["skills"] }) {
   return (
     <section id="about-exp" data-screen-label="06 Experience" className="sec on-dark z-[6] bg-navy text-paper">
+      <SectionBackdrop />
       <div className="wrap">
         <div className="mb-[clamp(40px,5vw,72px)]">
           <WordHeading text={"Experience\n& skills"} />

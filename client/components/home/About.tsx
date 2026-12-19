@@ -2,11 +2,13 @@ import { aboutBullets } from "@/lib/data";
 import { socialFrom, type SiteData } from "@/lib/site";
 import { Reveal, WordHeading } from "@/components/motion/Reveal";
 import { Photo } from "@/components/ui/Photo";
+import { SectionBackdrop } from "./SectionBackdrop";
 
 export function About({ links, photoUrl }: { links: SiteData["links"]; photoUrl: string }) {
   const socialChips = socialFrom(links);
   return (
     <section id="about" data-screen-label="08 About" className="sec on-dark z-[8] bg-navy text-paper">
+      <SectionBackdrop />
       <div className="wrap grid items-center gap-[clamp(40px,6vw,96px)] [grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))]">
         <Reveal>
           {/* 700:758 matches the bundled photo, so it's shown whole instead of upscaled into a 4:5 crop */}
