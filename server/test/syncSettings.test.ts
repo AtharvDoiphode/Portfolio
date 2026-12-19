@@ -32,7 +32,7 @@ test("dry run lists the changed keys, shows old vs new and writes nothing", asyn
   assert.equal(r.old.services[0].title, "AI videos for brands");
   assert.equal(r.old.links[0].name, "ProductMotion AI");
   assert.deepEqual(r.next.stats.map((s) => s.value), ["8.28", "8", "2", "3"]);
-  assert.equal(r.next.skills.length, 6);
+  assert.equal(r.next.skills.length, 8);
   assert.deepEqual(r.next.links.map((l) => l.name), ["GitHub", "LinkedIn", "NailedItBro", "NailedItBro Instagram", "Rulio", "Moneyville"]);
   assert.deepEqual(doc, oldDoc()); // untouched
 });
@@ -51,7 +51,7 @@ test("real run replaces only the synced keys; a second run is a no-op", async ()
   assert.deepEqual(doc.profile, oldDoc().profile);
   assert.deepEqual(doc.photos, oldDoc().photos);
   assert.equal(doc.services.length, 3);
-  assert.equal(doc.skills.length, 6);
+  assert.equal(doc.skills.length, 8);
   assert.deepEqual((await syncSettings(mem.store, input)).changed, []);
   assert.equal(mem.writes(), 1);
 });

@@ -248,12 +248,14 @@ export const experience = [
 // Fallback when the API is down; the live list is edited in /admin > Settings.
 // An item ending in "(familiar)" renders with a dashed outline, matching the résumé's "Familiar:" notes.
 export const skills = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
-  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
+  { group: "Languages", items: ["Java", "Python", "JavaScript (ES6+)", "TypeScript", "SQL", "HTML5 / CSS3"] },
+  { group: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Framer Motion"] },
+  { group: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
   { group: "Databases", items: ["MongoDB", "Supabase (Postgres)", "MySQL"] },
-  { group: "Cloud & tools", items: ["Git", "GitHub", "Vercel", "Render", "Postman", "Cloudinary"] },
-  { group: "AI & design", items: ["PyTorch", "Deep RL", "Claude Code", "Figma", "UI/UX"] },
+  { group: "AI / ML", items: ["PyTorch", "Deep reinforcement learning", "Prompt engineering", "AI video generation", "Scikit-learn (familiar)"] },
+  { group: "Data analytics", items: ["Pandas", "NumPy", "Matplotlib", "Seaborn (familiar)", "Power BI (familiar)"] },
+  { group: "Tools & deployment", items: ["Git", "GitHub", "Postman", "Vercel", "Render", "Cloudinary", "Figma", "Excel", "Docker (familiar)"] },
+  { group: "AI tools", items: ["Claude Code", "Claude", "ChatGPT", "Gemini", "Google Flow"] },
 ];
 
 // PDFs live in public/certificates. `verify` is the issuer's public check page, where one exists.
