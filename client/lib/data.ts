@@ -18,26 +18,34 @@ export const SITE = {
 };
 
 export const heroPhrases = [
-  "full-stack developer from Pune, India",
-  "building websites for local businesses",
-  "making AI videos for brands",
-  "learning agentic AI with Claude Code",
+  "Building websites that bring in customers",
+  "Designing CRM dashboards for real businesses",
+  "Co-founding NailedItBro with a team of 4",
+  "Telling stories on YouTube with code-made animation",
 ];
 
-export const introText = "I build things people actually use.";
+export const introText = "Full-Stack Developer · Co-founder, NailedItBro";
 
 export const services = [
-  { n: "01", glyph: "</>", chip: C.coral, title: "Websites for local businesses", short: "Websites for local businesses", desc: "Fast, mobile-first sites with ordering, booking and an admin panel you can run yourself." },
-  { n: "02", glyph: "▶", chip: C.lilac, title: "AI videos for brands", short: "AI videos: cartoon, UGC, product", desc: "Cartoon, UGC-style and product videos, made with AI and cut for Reels." },
-  { n: "03", glyph: "▦", chip: C.green, title: "Excel trackers & dashboards", short: "Excel trackers and dashboards", desc: "Client trackers and dashboards that replace scattered sheets and notes." },
-  { n: "04", glyph: "@", chip: C.yellow, title: "Instagram business setup", short: "Instagram business setup", desc: "Profile, bio, highlights and a posting setup for small businesses." },
+  { n: "01", glyph: "</>", chip: C.coral, title: "Websites for local businesses", short: "Websites & Apps", desc: "Fast, mobile-first sites with ordering, booking and an admin panel you can run yourself." },
+  { n: "02", glyph: "▶", chip: C.lilac, title: "AI videos for brands", short: "CRM Dashboards", desc: "Cartoon, UGC-style and product videos, made with AI and cut for Reels." },
+  { n: "03", glyph: "▦", chip: C.green, title: "Excel trackers & dashboards", short: "UI/UX Design", desc: "Client trackers and dashboards that replace scattered sheets and notes." },
+  { n: "04", glyph: "@", chip: C.yellow, title: "Instagram business setup", short: "YouTube", desc: "Profile, bio, highlights and a posting setup for small businesses." },
 ];
 
 export const roles = [
   { n: "01", word: "DEVELOPER", lines: ["DEVELOPER"], chip: C.coral },
-  { n: "02", word: "AI VIDEO CREATOR", lines: ["AI VIDEO", "CREATOR"], chip: C.lilac },
-  { n: "03", word: "UI/UX DESIGNER", lines: ["UI/UX", "DESIGNER"], chip: C.green },
-  { n: "04", word: "LEARNER", lines: ["LEARNER"], chip: C.yellow },
+  { n: "02", word: "DESIGNER", lines: ["DESIGNER"], chip: C.lilac },
+  { n: "03", word: "CO-FOUNDER", lines: ["CO-FOUNDER"], chip: C.green },
+  { n: "04", word: "CREATOR", lines: ["CREATOR"], chip: C.yellow },
+];
+
+// Badge back side (static: the badge no longer reads the admin Services labels).
+export const hireCard = [
+  { glyph: "</>", chip: C.coral, label: "Open to", value: "SDE / Full-Stack roles" },
+  { glyph: "▶", chip: C.lilac, label: "Stack", value: "TypeScript · React · Next.js · Node · MongoDB" },
+  { glyph: "▦", chip: C.green, label: "Now", value: "Co-founder, NailedItBro (team of 4)" },
+  { glyph: "@", chip: C.yellow, label: "Based", value: "Pune, India · open to remote" },
 ];
 
 export const barcode = [2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 1, 3, 2, 1, 4, 1, 1, 2, 1, 3, 1, 2, 1, 1, 3, 1, 2, 2];

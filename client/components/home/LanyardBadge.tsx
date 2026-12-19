@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { motion, useAnimate, useReducedMotion, type MotionValue } from "framer-motion";
-import { barcode } from "@/lib/data";
+import { SITE, barcode, hireCard } from "@/lib/data";
 import { useSite } from "@/components/SiteContext";
 import { Photo } from "@/components/ui/Photo";
 
@@ -13,7 +13,7 @@ import { Photo } from "@/components/ui/Photo";
  */
 export function LanyardBadge({ driftX, driftY }: { driftX?: MotionValue<number>; driftY?: MotionValue<number> }) {
   const reduce = useReducedMotion();
-  const { profile, services } = useSite();
+  const { profile } = useSite();
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const [flipped, setFlipped] = useState(false);
   const pointerType = useRef("");
@@ -47,6 +47,7 @@ export function LanyardBadge({ driftX, driftY }: { driftX?: MotionValue<number>;
     swing(0.45);
   };
   const onKey = (e: KeyboardEvent) => {
+    if (e.target !== e.currentTarget) return; // let Enter/Space reach the footer links
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       flip();
@@ -76,7 +77,7 @@ export function LanyardBadge({ driftX, driftY }: { driftX?: MotionValue<number>;
           role="button"
           tabIndex={0}
           aria-pressed={flipped}
-          aria-label="ID badge. Press to flip and see what I do."
+          aria-label="ID badge. Press to flip for hiring details."
           onPointerDown={(e) => (pointerType.current = e.pointerType)}
           onClick={(e) => {
             if (pointerType.current === "mouse" && e.detail > 0) return; // hover already handles mouse
@@ -107,7 +108,7 @@ export function LanyardBadge({ driftX, driftY }: { driftX?: MotionValue<number>;
                 <div className="font-display text-[23px] font-extrabold leading-[0.95] tracking-[-0.03em] md:text-[28px]">
                   Atharv<br className="hidden md:block" /> Doiphode
                 </div>
-                <div className="mt-1.5 text-xs text-mute-l md:text-[13px]">Full-stack developer · Pune, IN</div>
+                <div className="mt-1.5 text-xs text-mute-l md:text-[13px]">Full-Stack Developer · Pune, IN</div>
               </div>
               <div className="hidden items-end justify-between gap-2.5 md:flex">
                 <div className="flex h-[30px] items-stretch gap-0.5" aria-hidden="true">
@@ -123,20 +124,37 @@ export function LanyardBadge({ driftX, driftY }: { driftX?: MotionValue<number>;
             <div className="backface-hidden absolute inset-0 flex [transform:rotateY(180deg)] flex-col gap-2 rounded-[22px] bg-blush p-[22px_14px_14px] text-navy md:gap-3 md:rounded-3xl md:p-[26px_18px_18px] md:shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)]">
               <div className="absolute top-2.5 left-1/2 hidden h-2 w-[54px] -translate-x-1/2 rounded-full bg-navy/85 md:block" />
               <div className="hidden font-mono text-[11px] text-mute-l md:block">BACK · SIDE B</div>
-              <div className="font-display text-2xl font-extrabold leading-none tracking-[-0.03em] md:text-[30px]">What I do</div>
+              <div className="font-display text-2xl font-extrabold leading-none tracking-[-0.03em] md:text-[30px]">Hire me</div>
               <div className="flex flex-1 flex-col gap-2">
-                {services.map((s) => (
-                  <div key={s.n} className="flex items-center gap-2 rounded-[10px] bg-white/55 p-2 md:gap-2.5 md:rounded-xl md:px-2.5 md:py-[9px]">
+                {hireCard.map((s) => (
+                  <div key={s.label} className="flex items-center gap-2 rounded-[10px] bg-white/55 p-2 md:gap-2.5 md:rounded-xl md:px-2.5 md:py-[9px]">
                     <span className="grid size-6 flex-none place-items-center rounded-[7px] font-mono text-[10px] md:size-7 md:rounded-lg md:text-[11px] md:font-medium" style={{ background: s.chip }}>
                       {s.glyph}
                     </span>
-                    <span className="text-xs font-medium leading-tight md:text-[13px]">{s.short}</span>
+                    <span className="text-xs font-medium leading-tight md:text-[13px]">{s.label}: {s.value}</span>
                   </div>
                 ))}
               </div>
-              <div className="hidden justify-between font-mono text-[10px] text-mute-l md:flex">
+              <div className="hidden flex-wrap justify-between gap-x-2 font-mono text-[10px] text-mute-l md:flex">
                 <span>{profile.email}</span>
-                <span>↻</span>
+                <span className="flex gap-1.5">
+                  {[
+                    { label: "GitHub", href: SITE.links.github },
+                    { label: "LinkedIn", href: SITE.links.linkedin },
+                    { label: "Résumé", href: SITE.resume },
+                  ].map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      tabIndex={flipped ? 0 : -1}
+                      onClick={(e) => e.stopPropagation()}
+                      {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : { download: true })}
+                      className="py-1.5 underline underline-offset-2 hover:text-ultra"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </span>
               </div>
             </div>
           </motion.div>
