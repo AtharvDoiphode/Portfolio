@@ -151,7 +151,7 @@ export default function SettingsPage() {
         )}
         {tab === "Links" && (
           <>
-            <p className="m-0 pt-3 text-[13px] text-[#5A5375]">The first GitHub, LinkedIn and Instagram rows (by icon text GH, in, IG) also appear in the footer and About section.</p>
+            <p className="m-0 pt-3 text-[13px] text-[#5A5375]">The first GitHub and LinkedIn rows (icon text GH, in) and the naileditbro.com link also appear in the footer and About section.</p>
             <RowList items={doc.links} onChange={(v) => update("links", v)} addLabel="Add link"
               make={(i) => ({ g: "↗", hue: HUES[i % HUES.length], name: "", sub: "", href: "https://" })}
               render={(l, set) => (

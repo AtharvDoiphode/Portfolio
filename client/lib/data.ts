@@ -9,7 +9,7 @@ export const SITE = {
   location: "Pune, India",
   resume: "/resume.pdf",
   links: {
-    github: "https://github.com/atharvdoiphode",
+    github: "https://github.com/AtharvDoiphode",
     linkedin: "https://linkedin.com/in/atharv-doiphode-07045125a",
   },
 };
@@ -238,24 +238,22 @@ export const projects: Project[] = [
 
 // Mirrors the résumé (public/resume.pdf), newest first.
 export const experience = [
-  { when: "May 2026 – now", org: "Bakery client", title: "Freelance full-stack developer", desc: "Built and launched a live bakery store with WhatsApp ordering, a JWT-secured admin panel and Cloudinary image uploads. Worked with the owner from brief to launch.", dot: C.coral },
-  { when: "2026 – now", org: "NailedItBro", title: "Co-founder", desc: "Digital studio of 4 founders building websites, apps and automation for businesses.", dot: C.lilac },
+  { when: "2026 – now", org: "NailedItBro", title: "Co-founder", desc: "Co-founded a 4-person digital studio. Built our studio website and the internal CRM the team uses for leads, clients, projects and finance.", dot: C.lilac },
+  { when: "2026 – now", org: "Freelance", title: "Full-stack developer", desc: "Client websites: Aamrai, a restaurant site (live), and VCONAGRO, a 3-language product site with an admin panel on Supabase (in delivery). Earlier: Oya Kekars bakery store with WhatsApp ordering.", dot: C.coral },
+  { when: "2026 – now", org: "YouTube", title: "Creator & tooling", desc: "Run 3 channels (Rulio, Kiko Knows, Moneyville) with code-made animation. Building Stickman Video Engine to render videos from a script.", dot: C.blue },
   { when: "Feb – May 2026", org: "Mobile edge computing", title: "Research internship", desc: "Built an energy-aware extension of the DROO deep reinforcement learning algorithm. Tested on 30,000 wireless channel samples at ~0.03 s per channel, and compared against GA, ACO and DQN.", dot: C.yellow },
-  { when: "Jan – May 2025", org: "IBM", title: "Full Stack Software Developer", desc: "Professional certificate in full-stack web development.", dot: C.blue },
   { when: "2026", org: "VIIT, Pune", title: "B.Tech, Computer Science Engineering", desc: "Vishwakarma Institute of Information Technology. CGPA 8.28.", dot: C.green },
 ];
 
 // Fallback when the API is down; the live list is edited in /admin > Settings.
 // An item ending in "(familiar)" renders with a dashed outline, matching the résumé's "Familiar:" notes.
 export const skills = [
-  { group: "Languages", items: ["Java", "Python", "JavaScript (ES6+)", "TypeScript", "SQL", "HTML5 / CSS3"] },
-  { group: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Framer Motion"] },
-  { group: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
-  { group: "Databases", items: ["MongoDB", "MySQL"] },
-  { group: "AI / ML", items: ["PyTorch", "Deep reinforcement learning", "Prompt engineering", "Scikit-learn (familiar)"] },
-  { group: "Data analytics", items: ["Pandas", "NumPy", "Matplotlib", "Seaborn (familiar)", "Power BI (familiar)"] },
-  { group: "Tools & deployment", items: ["Git", "GitHub", "Postman", "Vercel", "Cloudinary", "Figma", "Docker (familiar)"] },
-  { group: "AI tools", items: ["Claude", "ChatGPT", "Gemini", "Google Flow"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
+  { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"] },
+  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
+  { group: "Databases", items: ["MongoDB", "Supabase (Postgres)", "MySQL"] },
+  { group: "Cloud & tools", items: ["Git", "GitHub", "Vercel", "Render", "Postman", "Cloudinary"] },
+  { group: "AI & design", items: ["PyTorch", "Deep RL", "Claude Code", "Figma", "UI/UX"] },
 ];
 
 // PDFs live in public/certificates. `verify` is the issuer's public check page, where one exists.
@@ -269,31 +267,31 @@ export const certificates: Certificate[] = [
   { title: "Introduction to HTML, CSS & JavaScript", issuer: "IBM", via: "Coursera", date: "Feb 2025", file: "/certificates/ibm-html-css-js.pdf", verify: "https://coursera.org/verify/U9Y5BV1N23AK", c: C.blue },
   { title: "Introduction to Cloud Computing", issuer: "IBM", via: "Coursera", date: "Jan 2025", file: "/certificates/ibm-cloud-computing.pdf", verify: "https://coursera.org/verify/WGJ799R5M8CM", c: C.blue },
   { title: "Introduction to Software Engineering", issuer: "IBM", via: "Coursera", date: "Jan 2025", file: "/certificates/ibm-software-engineering.pdf", verify: "https://coursera.org/verify/9B23T9SZTXHQ", c: C.blue },
-  { title: "Introduction to Packet Tracer", issuer: "Cisco", via: "Networking Academy", date: "Jul 2024", file: "/certificates/cisco-packet-tracer.pdf", c: C.lilac },
   { title: "TensorFlow 2.0: Deep Learning and Artificial Intelligence", issuer: "Udemy", via: "24 hours", date: "Apr 2024", file: "/certificates/udemy-tensorflow.pdf", verify: "https://ude.my/UC-e515b84f-e312-44de-afb1-447094ed124b", c: C.coral },
-  { title: "Soft Skills Training", issuer: "Infosys", via: "Springboard", date: "Apr 2024", file: "/certificates/infosys-soft-skills.pdf", c: C.yellow },
+  { title: "Introduction to Packet Tracer", issuer: "Cisco", via: "Networking Academy", date: "Jul 2024", file: "/certificates/cisco-packet-tracer.pdf", c: C.lilac },
 ];
 
 export const learning = [
-  { title: "Agentic AI with Claude Code", sub: "CampusX", level: 3 },
-  { title: "Data structures & algorithms", sub: "Daily practice", level: 2 },
-  { title: "SEO for websites", sub: "Meta tags, sitemaps, schema markup and Core Web Vitals", level: 2 },
-  { title: "System design", sub: "Scaling and architecture", level: 1 },
+  { title: "System design", sub: "Scaling, caching and architecture", level: 1 },
+  { title: "AWS", sub: "EC2, S3, Lambda and deployment", level: 1 },
+  { title: "Docker & Kubernetes", sub: "Containers and orchestration", level: 2 },
 ];
 
 export const aboutBullets = [
-  { t: "B.Tech in Computer Science Engineering from VIIT, Pune, with a CGPA of 8.28.", c: C.green },
-  { t: "Took on 4 clients in my first month of freelancing.", c: C.coral },
-  { t: "Completed a research internship on energy-aware task offloading for mobile edge computing.", c: C.yellow },
-  { t: "IBM-certified full-stack developer, now learning agentic AI with Claude Code.", c: C.lilac },
+  { t: "B.Tech in Computer Science Engineering from VIIT, Pune, CGPA 8.28.", c: C.green },
+  { t: "Co-founder of NailedItBro, a 4-person digital studio.", c: C.lilac },
+  { t: "I ship full-stack apps end to end: SpeakUp, RepoMap, a team CRM and client sites.", c: C.coral },
+  { t: "Research internship on energy-aware task offloading for mobile edge computing (deep RL).", c: C.yellow },
+  { t: "Run 3 YouTube channels with animation built in code.", c: C.blue },
 ];
 
 export const findMe = [
   { name: "GitHub", sub: "Code and projects", g: "GH", c: "#F7F3F5", href: SITE.links.github },
   { name: "LinkedIn", sub: "Experience and updates", g: "in", c: C.blue, href: SITE.links.linkedin },
-  { name: "Rulio", sub: "YouTube · animated stories", g: "YT", c: C.lilac, href: "https://www.youtube.com/@rulio.stories" },
-  { name: "Kiko Knows", sub: "YouTube · fun-facts Shorts", g: "YT", c: C.yellow, href: "https://www.youtube.com/@kikoknowsfacts" },
-  { name: "NailedItBro", sub: "The studio I co-founded", g: "↗", c: C.coral, href: "https://naileditbro.com" },
+  { name: "NailedItBro", sub: "Studio I co-founded", g: "↗", c: C.coral, href: "https://www.naileditbro.com" },
+  { name: "Rulio", sub: "YouTube · animated stories", g: "YT", c: C.lilac, href: "https://youtube.com/@rulio.stories" },
+  { name: "Kiko Knows", sub: "YouTube · fun facts", g: "YT", c: C.yellow, href: "https://www.youtube.com/channel/UCbwBb0MHl037QB2C0wRJdAQ" },
+  { name: "Moneyville", sub: "YouTube · money stories", g: "YT", c: C.green, href: "https://youtube.com/@moneyville17" },
 ];
 
 export const needOptions = ["Website", "App or CRM dashboard", "UI/UX design", "YouTube animation", "Something else"];

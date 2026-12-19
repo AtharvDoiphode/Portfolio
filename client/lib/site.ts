@@ -82,10 +82,10 @@ export async function getSite(): Promise<SiteData> {
 export const socialFrom = (links: SiteData["links"]) => {
   const gh = links.find((l) => l.g === "GH");
   const li = links.find((l) => l.g === "in");
-  const ig = links.find((l) => l.g === "IG");
+  const nib = links.find((l) => /naileditbro\.com/i.test(l.href));
   return [
     gh && { g: "GH", label: "GitHub", name: "GitHub", href: gh.href },
     li && { g: "in", label: "LinkedIn", name: "LinkedIn", href: li.href },
-    ig && { g: "IG", label: `Instagram (${ig.name})`, name: "Instagram", href: ig.href },
+    nib && { g: "↗", label: "NailedItBro", name: "NailedItBro", href: nib.href },
   ].filter(Boolean) as { g: string; label: string; name: string; href: string }[];
 };

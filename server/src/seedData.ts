@@ -17,16 +17,14 @@ export const settings = {
     { glyph: "▦", hue: 150, title: "Dashboards & internal tools", short: "Dashboards", desc: "CRMs that track clients, leads and income." },
     { glyph: "◐", hue: 300, title: "UI/UX design", short: "UI/UX", desc: "From Figma to code, pixel-true." },
   ],
-  // From the résumé. An item ending in "(familiar)" shows with a dashed outline on the site.
+  // An item ending in "(familiar)" shows with a dashed outline on the site.
   skills: [
-    { group: "Languages", items: ["Java", "Python", "JavaScript (ES6+)", "TypeScript", "SQL", "HTML5 / CSS3"] },
-    { group: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Framer Motion"] },
-    { group: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
-    { group: "Databases", items: ["MongoDB", "MySQL"] },
-    { group: "AI / ML", items: ["PyTorch", "Deep reinforcement learning", "Prompt engineering", "Scikit-learn (familiar)"] },
-    { group: "Data analytics", items: ["Pandas", "NumPy", "Matplotlib", "Seaborn (familiar)", "Power BI (familiar)"] },
-    { group: "Tools & deployment", items: ["Git", "GitHub", "Postman", "Vercel", "Cloudinary", "Figma", "Docker (familiar)"] },
-    { group: "AI tools", items: ["Claude", "ChatGPT", "Gemini", "Google Flow"] },
+    { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
+    { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"] },
+    { group: "Backend", items: ["Node.js", "Express", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
+    { group: "Databases", items: ["MongoDB", "Supabase (Postgres)", "MySQL"] },
+    { group: "Cloud & tools", items: ["Git", "GitHub", "Vercel", "Render", "Postman", "Cloudinary"] },
+    { group: "AI & design", items: ["PyTorch", "Deep RL", "Claude Code", "Figma", "UI/UX"] },
   ],
   // Only real numbers.
   stats: [
@@ -35,12 +33,14 @@ export const settings = {
     { value: "2", label: "client projects: Aamrai (live) and VCONAGRO (in delivery)" },
     { value: "3", label: "YouTube channels I run: Rulio, Kiko Knows, Moneyville" },
   ],
+  // https only. GH / in / NailedItBro also feed the About buttons and footer icons.
   links: [
-    { g: "GH", hue: -1, name: "GitHub", sub: "Code and projects", href: "https://github.com/atharvdoiphode" },
+    { g: "GH", hue: -1, name: "GitHub", sub: "Code and projects", href: "https://github.com/AtharvDoiphode" },
     { g: "in", hue: 250, name: "LinkedIn", sub: "Experience and updates", href: "https://linkedin.com/in/atharv-doiphode-07045125a" },
-    { g: "YT", hue: 300, name: "Rulio", sub: "YouTube · animated stories", href: "https://www.youtube.com/@rulio.stories" },
-    { g: "YT", hue: 85, name: "Kiko Knows", sub: "YouTube · fun-facts Shorts", href: "https://www.youtube.com/@kikoknowsfacts" },
-    { g: "↗", hue: 25, name: "NailedItBro", sub: "The studio I co-founded", href: "https://naileditbro.com" },
+    { g: "↗", hue: 25, name: "NailedItBro", sub: "Studio I co-founded", href: "https://www.naileditbro.com" },
+    { g: "YT", hue: 300, name: "Rulio", sub: "YouTube · animated stories", href: "https://youtube.com/@rulio.stories" },
+    { g: "YT", hue: 85, name: "Kiko Knows", sub: "YouTube · fun facts", href: "https://www.youtube.com/channel/UCbwBb0MHl037QB2C0wRJdAQ" },
+    { g: "YT", hue: 150, name: "Moneyville", sub: "YouTube · money stories", href: "https://youtube.com/@moneyville17" },
   ],
 };
 
