@@ -165,7 +165,7 @@ function WaveCanvas() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const glow = glowSprite();
     let parts: Particle[] = [];
-    let w = 0, h = 0, mobile = false, raf = 0, last = 0, onScreen = true;
+    let w = 0, h = 0, mobile = false, raf = 0, last = 0, onScreen = true, ready = false, alive = true;
     const start = performance.now();
     const now = () => (still ? 2500 : performance.now() - start); // reduced motion: one fixed frame
 
@@ -189,7 +189,7 @@ function WaveCanvas() {
     const run = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (!still && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+      if (ready && !still && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
     };
 
     size();
@@ -198,8 +198,13 @@ function WaveCanvas() {
     const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); });
     io.observe(canvas);
     document.addEventListener("visibilitychange", run);
-    run();
+    // Start moving only once the page has loaded and gone idle: the first frame is drawn now, static.
+    const go = () => { if (alive) { ready = true; run(); } };
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1500));
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
     return () => {
+      alive = false;
+      window.removeEventListener("load", idle);
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
