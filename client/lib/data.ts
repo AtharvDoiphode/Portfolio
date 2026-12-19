@@ -49,8 +49,8 @@ export const barcode = [2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 1, 3, 2, 1, 4, 1, 1, 2, 1,
 // Only real numbers. `to` is what the counter ends on.
 export const stats = [
   { to: 8.28, decimals: 2, suffix: "", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
-  { to: 9, decimals: 0, suffix: "", label: "live sites shipped: SpeakUp, NailedItBro CRM, RepoMap and more" },
-  { to: 2, decimals: 0, suffix: "", label: "client websites live: VCONAGRO and Aamrai" },
+  { to: 8, decimals: 0, suffix: "", label: "live sites shipped: SpeakUp, RepoMap, NailedItBro, Aamrai and more" },
+  { to: 2, decimals: 0, suffix: "", label: "client projects: Aamrai (live) and VCONAGRO (in delivery)" },
   { to: 3, decimals: 0, suffix: "", label: "YouTube channels I run: Rulio, Kiko Knows, Moneyville" },
 ];
 
@@ -60,11 +60,12 @@ export const toolDots = [C.coral, C.lilac, C.green, C.yellow];
 export type Category = "Projects" | "Designs" | "Client Work" | "YouTube";
 export const categories: Category[] = ["Projects", "Designs", "Client Work", "YouTube"];
 
-export type Status = "live" | "building" | "concept";
+export type Status = "live" | "building" | "concept" | "github";
 export const statusMeta: Record<Status, { label: string; dot: string }> = {
   live: { label: "Live", dot: C.green },
   building: { label: "In building", dot: C.yellow },
   concept: { label: "Concept", dot: C.lilac },
+  github: { label: "On GitHub", dot: "#A9A3B5" }, // grey
 };
 
 const stripe = (a: string, b: string) => `repeating-linear-gradient(135deg,${a} 0 1px,${b} 1px 10px)`;
@@ -80,6 +81,7 @@ export interface Project {
   id: string;
   cat: Category;
   status: Status;
+  statusLabel?: string; // overrides the pill text, e.g. "In delivery"
   title: string;
   desc: string;
   tags: string[];
@@ -111,119 +113,126 @@ export const withDefaultCover = (p: Project): Project => {
   return d ? { ...p, coverUrl: d.url, coverPos: d.pos } : p;
 };
 
-// Mirrors server/src/seedData.ts (featured first inside each tab is applied in lib/site.ts).
+// Mirrors server/src/seedData.ts, in the same order.
 export const projects: Project[] = [
   {
-    id: "speakup-ai-english-tutor", cat: "Projects", status: "live", title: "SpeakUp: AI English Tutor", featured: true,
-    desc: "AI tutor that corrects grammar while you speak.",
-    long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
-    tags: ["Next.js", "Node.js", "MongoDB", "AI"], ph: "app screenshot",
-    links: [],
-  },
-  {
-    id: "naileditbro-crm", cat: "Projects", status: "live", title: "NailedItBro CRM", featured: true, coverUrl: "/work/crm.png",
-    desc: "Internal CRM for leads, clients and income.",
-    long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
-    tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ph: "dashboard screenshot",
-    links: [],
-  },
-  {
-    id: "naileditbro-website", cat: "Projects", status: "live", title: "NailedItBro website", coverUrl: "/work/nailedit.png",
-    desc: "Studio site for the agency I co-founded.",
-    long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
-    tags: ["Next.js", "Framer Motion", "Branding"], ph: "site screenshot",
-    links: [{ label: "Visit site", href: "https://naileditbro.com" }],
-  },
-  {
-    id: "repomap", cat: "Projects", status: "live", title: "RepoMap",
-    desc: "Visual map of any GitHub repo.",
-    long: "Visual map of any GitHub repo.",
-    tags: ["Next.js", "GitHub API", "Vercel"], ph: "repo map screenshot",
-    links: [{ label: "Visit site", href: "https://repomap-eta.vercel.app" }],
-  },
-  {
-    id: "ai-thumbnail-generator", cat: "Projects", status: "live", title: "AI Thumbnail Generator",
-    desc: "Generates YouTube thumbnails from a prompt.",
-    long: "Generates YouTube thumbnails from a prompt.",
-    tags: ["Python", "AI"], ph: "generated thumbnail",
-    links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/ai-thumbnail-generator" }],
-  },
-  {
-    id: "peerlearn", cat: "Projects", status: "live", title: "PeerLearn",
+    id: "peerlearn", cat: "Projects", status: "github", title: "PeerLearn", featured: true,
     desc: "Real-time learning rooms with chat and video.",
     long: "Socket.IO chat, WebRTC video calls and JWT auth on MongoDB.",
     tags: ["Socket.IO", "WebRTC", "JWT", "MongoDB"], ph: "session room screenshot",
     links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/peerlearn" }],
   },
   {
-    id: "weather-now", cat: "Projects", status: "live", title: "Weather Now",
+    id: "speakup-ai-english-tutor", cat: "Projects", status: "live", title: "SpeakUp: AI English Tutor", featured: true, coverUrl: "/work/speakup.png",
+    desc: "AI tutor that corrects grammar while you speak.",
+    long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
+    tags: ["Next.js", "Node.js", "MongoDB", "AI"], ph: "app screenshot",
+    links: [{ label: "Visit site", href: "https://speakup-kfcg.onrender.com" }, { label: "View code", href: "https://github.com/AtharvDoiphode/speakup" }],
+  },
+  {
+    id: "repomap", cat: "Projects", status: "live", title: "RepoMap", coverUrl: "/work/repomap.png",
+    desc: "Visual map of any GitHub repo.",
+    long: "Visual map of any GitHub repo.",
+    tags: ["Next.js", "GitHub API", "Vercel"], ph: "repo map screenshot",
+    links: [{ label: "Visit site", href: "https://repomap-eta.vercel.app" }, { label: "View code", href: "https://github.com/AtharvDoiphode/Repomap" }],
+  },
+  {
+    id: "naileditbro-website", cat: "Projects", status: "live", title: "NailedItBro website", coverUrl: "/work/nailedit.png",
+    desc: "Studio site for the agency I co-founded.",
+    long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
+    tags: ["Next.js", "Framer Motion", "Branding"], ph: "site screenshot",
+    links: [{ label: "Visit site", href: "https://www.naileditbro.com" }],
+  },
+  {
+    id: "naileditbro-crm", cat: "Projects", status: "live", title: "NailedItBro CRM", featured: true, coverUrl: "/work/crm.png",
+    desc: "Internal CRM for leads, clients and income.",
+    long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
+    tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ph: "dashboard screenshot",
+    links: [{ label: "Team login", href: "https://crm.naileditbro.com" }],
+  },
+  {
+    id: "oya-kekars", cat: "Projects", status: "github", title: "Oya Kekars", coverUrl: "/work/oyakekars.png",
+    desc: "Bakery store with WhatsApp ordering and admin.",
+    long: "Bakery store with WhatsApp ordering and admin.",
+    tags: ["Next.js", "MongoDB", "JWT", "WhatsApp"], ph: "store screenshot",
+    links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/OYA-KEKARS-" }],
+  },
+  {
+    id: "ai-thumbnail-generator", cat: "Projects", status: "github", title: "AI Thumbnail Generator", coverUrl: "/work/thumbnail.png",
+    desc: "Generates YouTube thumbnails from a prompt.",
+    long: "Generates YouTube thumbnails from a prompt.",
+    tags: ["Python", "AI"], ph: "generated thumbnail",
+    links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/ai-thumbnail-generator" }],
+  },
+  {
+    id: "weather-now", cat: "Projects", status: "github", title: "Weather Now", coverUrl: "/work/weather.png",
     desc: "Live weather app with a Gradio UI.",
     long: "Live weather app with a Gradio UI.",
     tags: ["Python", "Gradio", "API"], ph: "app screenshot",
     links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/weather-now-gradio-app" }],
   },
   {
-    id: "carto", cat: "Projects", status: "building", title: "Carto",
+    id: "carto", cat: "Projects", status: "building", title: "Carto", coverUrl: "/work/carto.png",
     desc: "Multi-stop trip planner with group expense split.",
     long: "Multi-stop trip planner with group expense split.",
     tags: ["MERN", "Maps"], ph: "in progress",
     links: [],
   },
   {
-    id: "little-house", cat: "Designs", status: "concept", title: "Little House",
-    desc: "Website concept designed for a local business.",
-    long: "Website concept designed for a local business.",
-    tags: [], ph: "design preview",
-    links: [],
+    id: "stickman-video-engine", cat: "Projects", status: "building", title: "Stickman Video Engine", coverUrl: "/work/stickman.png",
+    desc: "Renders stickman videos from a written script.",
+    long: "Renders stickman videos from a written script.",
+    tags: ["Node.js", "Video", "Automation"], ph: "rendered frame",
+    links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/stickman-video-engine" }],
   },
   {
     id: "rao-textile", cat: "Designs", status: "concept", title: "Rao Textile",
     desc: "Website concept for a textile factory outlet.",
     long: "Website concept for a textile factory outlet.",
     tags: [], ph: "design preview",
-    links: [],
+    links: [{ label: "Visit site", href: "https://rao-textiles-demo.vercel.app" }, { label: "View code", href: "https://github.com/AtharvDoiphode/Rao_textiles-demo" }],
   },
   {
-    id: "vconagro", cat: "Client Work", status: "live", title: "VCONAGRO", featured: true, coverUrl: "/work/vconagro-mobile.png",
-    desc: "Irrigation brand product site in 3 languages.",
-    long: "Vijay Agro Industries, Solapur. Products, a crop guide, one-tap call and WhatsApp, English/Hindi/Marathi, and an admin panel so the client never touches code.",
-    tags: ["Next.js", "Supabase", "Admin", "i18n"], ph: "site screenshot",
-    links: [],
+    id: "little-house", cat: "Designs", status: "concept", title: "Little House", coverUrl: "/work/littlehouse.png",
+    desc: "Website concept designed for a local business.",
+    long: "Website concept designed for a local business.",
+    tags: [], ph: "design preview",
+    links: [{ label: "Visit site", href: "https://the-little-house-design.vercel.app" }, { label: "View code", href: "https://github.com/AtharvDoiphode/The-little-house-design-" }],
   },
   {
     id: "aamrai", cat: "Client Work", status: "live", title: "Aamrai", featured: true, coverUrl: "/work/aamrai.png",
     desc: "Restaurant site for an Indian kitchen in Tennessee.",
     long: "Restaurant site for an Indian kitchen in Tennessee.",
     tags: ["Next.js", "Framer Motion"], ph: "site screenshot",
+    links: [{ label: "Visit site", href: "https://aamrai-kappa.vercel.app" }],
+  },
+  {
+    id: "vconagro", cat: "Client Work", status: "building", statusLabel: "In delivery", title: "VCONAGRO", coverUrl: "/work/vconagro.png",
+    desc: "Irrigation brand product site in 3 languages.",
+    long: "Vijay Agro Industries, Solapur. Products, a crop guide, one-tap call and WhatsApp, English/Hindi/Marathi, and an admin panel so the client never touches code.",
+    tags: ["Next.js", "Supabase", "Admin", "i18n"], ph: "site screenshot",
     links: [],
   },
   {
-    id: "rulio", cat: "YouTube", status: "live", title: "Rulio", featured: true,
+    id: "rulio", cat: "YouTube", status: "live", title: "Rulio", featured: true, coverUrl: "/work/rulio.png",
     desc: "Animated story Shorts made in code and Roblox.",
     long: "Animated story Shorts made in code and Roblox.",
     tags: [], ph: "Short still · 9:16",
-    links: [{ label: "Watch on YouTube", href: "https://www.youtube.com/@rulio.stories" }],
+    links: [{ label: "Watch on YouTube", href: "https://youtube.com/@rulio.stories" }],
   },
   {
-    id: "kiko-knows", cat: "YouTube", status: "live", title: "Kiko Knows",
+    id: "kiko-knows", cat: "YouTube", status: "live", title: "Kiko Knows", coverUrl: "/work/kiko.png",
     desc: "Fun-facts Shorts with an original lip-synced mascot.",
     long: "Fun-facts Shorts with an original lip-synced mascot.",
     tags: [], ph: "Short still · 9:16",
-    links: [{ label: "Watch on YouTube", href: "https://www.youtube.com/@kikoknowsfacts" }],
+    links: [{ label: "Watch on YouTube", href: "https://www.youtube.com/channel/UCbwBb0MHl037QB2C0wRJdAQ" }],
   },
   {
-    id: "moneyville", cat: "YouTube", status: "live", title: "Moneyville",
+    id: "moneyville", cat: "YouTube", status: "live", title: "Moneyville", coverUrl: "/work/moneyville.png",
     desc: "Money stories for beginners, as animated reels.",
     long: "Money stories for beginners, as animated reels.",
     tags: [], ph: "reel still · 9:16",
-    links: [],
-  },
-  {
-    id: "stickman-video-engine", cat: "Projects", status: "building", title: "Stickman Video Engine",
-    desc: "Renders stickman videos from a written script.",
-    long: "Renders stickman videos from a written script.",
-    tags: ["Node.js", "Video", "Automation"], ph: "rendered frame",
-    links: [],
+    links: [{ label: "Watch on YouTube", href: "https://youtube.com/@moneyville17" }],
   },
 ];
 

@@ -56,8 +56,18 @@ test("real run upserts by slug, deletes only retired projects, keeps others", as
 test("isRetired matches old categories and retired titles", () => {
   assert.ok(isRetired({ title: "Anything", cat: "Excel" }));
   assert.ok(isRetired({ title: "Business client tracker", cat: "Websites" }));
-  assert.ok(isRetired({ title: "Oya Kekars", cat: "Websites" }));
+  assert.ok(!isRetired({ title: "Oya Kekars", cat: "Projects" })); // back on the site
   assert.ok(!isRetired({ title: "VCONAGRO", cat: "Client Work" }));
+});
+
+test("an existing Oya Kekars row is updated, not deleted", async () => {
+  const mem = memoryStore([{ id: "o", slug: "oya-kekars", title: "Oya Kekars", cat: "Websites" }]);
+  const r = await syncProjects(mem.store, seed);
+  assert.deepEqual(r.deleted, []);
+  assert.ok(r.updated.includes("Oya Kekars"));
+  const oya = mem.rows().find((p) => p.slug === "oya-kekars")!;
+  assert.equal(oya.cat, "Projects");
+  assert.equal(oya.status, "github");
 });
 
 test("seed data fits the rules: valid schema, short desc, max 4 tags", () => {

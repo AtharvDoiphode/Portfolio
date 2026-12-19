@@ -1,7 +1,7 @@
 import "server-only";
 import {
   SITE, chip, projects as staticProjects, services as staticServices, skills as staticSkills,
-  stats as staticStats, findMe as staticLinks, defaultPhotos, withDefaultCover, categories, type Project, type Category, type Status,
+  stats as staticStats, findMe as staticLinks, defaultPhotos, withDefaultCover, categories, statusMeta, type Project, type Category, type Status,
 } from "./data";
 
 /** Everything the public pages need. Comes from the API; falls back to lib/data.ts if the API is down or empty. */
@@ -21,8 +21,6 @@ const hueColor = (h: number) => (h < 0 ? NEUTRAL : chip(h));
 
 // Only https links or same-site paths ever reach an href (the API validates too; this guards older rows).
 const safeHref = (u: unknown): u is string => typeof u === "string" && /^(https:\/\/|\/(?!\/))/.test(u);
-// Featured projects lead their category (sort is stable, so the admin's order is kept inside each group).
-const featuredFirst = (list: Project[]) => [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
 function parseStat(value: string, label: string) {
   const m = /^\s*(\d+(?:\.\d+)?)\s*(.*)$/.exec(value);
@@ -37,7 +35,7 @@ export function fallbackSite(): SiteData {
     skills: staticSkills,
     stats: staticStats,
     links: staticLinks,
-    projects: featuredFirst(staticProjects.map(withDefaultCover)),
+    projects: staticProjects.map(withDefaultCover),
     resumeHref: SITE.resume,
   };
 }
@@ -53,7 +51,7 @@ function fromApi(json: any): SiteData | null {
     if (safeHref(p.liveUrl)) links.push({ label: p.liveLabel || (/^https?:/.test(p.liveUrl) ? "Visit site" : "Learn more"), href: p.liveUrl });
     if (safeHref(p.codeUrl)) links.push({ label: p.codeLabel || "View code", href: p.codeUrl });
     return withDefaultCover({
-      id: p.id, cat: p.cat as Category, status: (["live", "building", "concept"].includes(p.status) ? p.status : "live") as Status, title: p.title, desc: p.desc ?? "", tags: p.tags ?? [], ph: p.ph ?? "",
+      id: p.id, cat: p.cat as Category, status: (p.status in statusMeta ? p.status : "live") as Status, statusLabel: typeof p.statusLabel === "string" && p.statusLabel ? p.statusLabel : undefined, title: p.title, desc: p.desc ?? "", tags: p.tags ?? [], ph: p.ph ?? "",
       long: p.long || p.desc || "", links, coverUrl: safeHref(p.coverUrl) ? p.coverUrl : undefined, videoUrl: safeHref(p.videoUrl) ? p.videoUrl : undefined, featured: !!p.featured,
     });
   });
@@ -65,7 +63,7 @@ function fromApi(json: any): SiteData | null {
     skills: (s.skills ?? []).map((g: any) => ({ group: String(g.group ?? ""), items: g.items ?? [] })),
     stats: (s.stats ?? []).map((x: any) => parseStat(String(x.value ?? ""), x.label ?? "")),
     links: (s.links ?? []).map((l: any) => ({ g: l.g || "↗", c: hueColor(l.hue ?? 250), name: l.name, sub: l.sub ?? "", href: l.href })),
-    projects: featuredFirst(projects),
+    projects, // admin order, as is
     resumeHref: SITE.resume,
   };
 }

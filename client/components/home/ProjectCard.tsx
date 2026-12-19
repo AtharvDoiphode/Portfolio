@@ -25,6 +25,7 @@ export function ProjectCard({ project, index, onOpen }: { project: Project; inde
   const cover = project.coverUrl;
   const local = !!cover?.startsWith("/"); // bundled /work/* goes through Next's optimiser; uploads are already resized by Cloudinary
   const status = statusMeta[project.status];
+  const statusText = project.statusLabel || status.label;
 
   return (
     <motion.div
@@ -39,7 +40,7 @@ export function ProjectCard({ project, index, onOpen }: { project: Project; inde
         onClick={onOpen}
         onPointerMove={move}
         onPointerLeave={leave}
-        aria-label={`${project.title}, ${project.cat}, ${status.label}. Open details.`}
+        aria-label={`${project.title}, ${project.cat}, ${statusText}. Open details.`}
         style={{ rotateX: rx, rotateY: ry, y: lift, scale, transformPerspective: 900 }}
         className="block w-full rounded-3xl bg-white p-3 text-left text-navy shadow-[0_1px_0_rgba(20,17,43,.08)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(20,17,43,.45)] focus-visible:outline-offset-4"
       >
@@ -61,7 +62,7 @@ export function ProjectCard({ project, index, onOpen }: { project: Project; inde
           <span className="relative flex flex-wrap gap-1.5 self-start">
             <span className="flex items-center gap-1.5 rounded-full bg-[#F1E6EC] px-[9px] py-[5px] font-mono text-[11px]">
               <span aria-hidden="true" className="size-2 rounded-full" style={{ background: status.dot }} />
-              {status.label}
+              {statusText}
             </span>
             <span className="rounded-full bg-paper px-3 py-1.5 text-xs font-medium">{project.cat}</span>
           </span>

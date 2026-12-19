@@ -5,7 +5,7 @@ export const CATEGORIES = ["Projects", "Designs", "Client Work", "YouTube"] as c
 export const RENAMED_CATEGORIES: Record<string, (typeof CATEGORIES)[number]> = { Websites: "Projects" }; // sync-projects moves these
 export type Category = (typeof CATEGORIES)[number];
 export const OLD_CATEGORIES = ["AI Videos", "Excel", "Research"] as const; // retired; npm run sync-projects deletes these
-export const STATUSES = ["live", "building", "concept"] as const;
+export const STATUSES = ["live", "building", "concept", "github"] as const;
 export type Status = (typeof STATUSES)[number];
 
 /** https:// links only (no http:, javascript:, data: or protocol-relative //host). */
@@ -24,6 +24,7 @@ export const projectSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(120),
   cat: z.enum(CATEGORIES),
   status: z.enum(STATUSES).default("live"),
+  statusLabel: z.string().trim().max(20).default(""), // overrides the pill text, e.g. "In delivery"
   desc: z.string().trim().max(200).default(""),
   long: z.string().trim().max(2000).default(""),
   tags: z.array(z.string().trim().min(1).max(30)).max(10).default([]),
@@ -45,6 +46,7 @@ const ProjectSchema = new Schema(
     slug: { type: String, required: true, unique: true },
     cat: { type: String, enum: CATEGORIES, required: true },
     status: { type: String, enum: STATUSES, default: "live" },
+    statusLabel: { type: String, default: "", maxlength: 20 },
     desc: { type: String, default: "", maxlength: 200 },
     long: { type: String, default: "", maxlength: 2000 },
     tags: { type: [String], default: [] },

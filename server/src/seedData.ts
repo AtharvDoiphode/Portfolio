@@ -31,8 +31,8 @@ export const settings = {
   // Only real numbers.
   stats: [
     { value: "8.28", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
-    { value: "9", label: "live sites shipped: SpeakUp, NailedItBro CRM, RepoMap and more" },
-    { value: "2", label: "client websites live: VCONAGRO and Aamrai" },
+    { value: "8", label: "live sites shipped: SpeakUp, RepoMap, NailedItBro, Aamrai and more" },
+    { value: "2", label: "client projects: Aamrai (live) and VCONAGRO (in delivery)" },
     { value: "3", label: "YouTube channels I run: Rulio, Kiko Knows, Moneyville" },
   ],
   links: [
@@ -45,73 +45,75 @@ export const settings = {
 };
 
 export type SeedProject = {
-  title: string; cat: Category; status: Status; desc: string; long: string; tags: string[]; ph: string;
+  title: string; cat: Category; status: Status; statusLabel: string; desc: string; long: string; tags: string[]; ph: string;
   liveUrl: string; liveLabel: string; codeUrl: string; codeLabel: string; coverUrl: string; featured: boolean;
 };
 
 const site = (url: string) => ({ liveUrl: url, liveLabel: url ? "Visit site" : "" });
 const code = (url: string) => ({ codeUrl: url, codeLabel: url ? "View code" : "" });
 const channel = (url: string) => ({ liveUrl: url, liveLabel: url ? "Watch on YouTube" : "" });
-const none = { liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "" };
+const none = { liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "", statusLabel: "" }; // no links, default pill text
 
-// TODO links are left empty on purpose: fill them here (then run sync-projects) or in /admin.
-// Order matters: it is the order inside each tab, after featured projects.
+// Order matters: it is the order inside each tab.
 export const projects: SeedProject[] = [
   // Projects
-  { title: "SpeakUp: AI English Tutor", cat: "Projects", status: "live", featured: true, coverUrl: "", ph: "app screenshot",
-    desc: "AI tutor that corrects grammar while you speak.",
-    long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
-    tags: ["Next.js", "Node.js", "MongoDB", "AI"], ...none, ...site("") /* TODO liveUrl */ },
-  { title: "NailedItBro CRM", cat: "Projects", status: "live", featured: true, coverUrl: "/work/crm.png", ph: "dashboard screenshot",
-    desc: "Internal CRM for leads, clients and income.",
-    long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
-    tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ...none /* login-only, no public link */ },
-  { title: "NailedItBro website", cat: "Projects", status: "live", featured: false, coverUrl: "/work/nailedit.png", ph: "site screenshot",
-    desc: "Studio site for the agency I co-founded.",
-    long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
-    tags: ["Next.js", "Framer Motion", "Branding"], ...none, ...site("https://naileditbro.com") },
-  { title: "RepoMap", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "repo map screenshot",
-    desc: "Visual map of any GitHub repo.", long: "",
-    tags: ["Next.js", "GitHub API", "Vercel"], ...none, ...site("https://repomap-eta.vercel.app") },
-  { title: "AI Thumbnail Generator", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "generated thumbnail",
-    desc: "Generates YouTube thumbnails from a prompt.", long: "",
-    tags: ["Python", "AI"], ...none, ...code("https://github.com/AtharvDoiphode/ai-thumbnail-generator") },
-  { title: "PeerLearn", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "session room screenshot",
+  { title: "PeerLearn", cat: "Projects", status: "github", featured: true, coverUrl: "", ph: "session room screenshot",
     desc: "Real-time learning rooms with chat and video.",
     long: "Socket.IO chat, WebRTC video calls and JWT auth on MongoDB.",
     tags: ["Socket.IO", "WebRTC", "JWT", "MongoDB"], ...none, ...code("https://github.com/AtharvDoiphode/peerlearn") },
-  { title: "Weather Now", cat: "Projects", status: "live", featured: false, coverUrl: "", ph: "app screenshot",
+  { title: "SpeakUp: AI English Tutor", cat: "Projects", status: "live", featured: true, coverUrl: "/work/speakup.png", ph: "app screenshot",
+    desc: "AI tutor that corrects grammar while you speak.",
+    long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
+    tags: ["Next.js", "Node.js", "MongoDB", "AI"], ...none, ...site("https://speakup-kfcg.onrender.com"), ...code("https://github.com/AtharvDoiphode/speakup") },
+  { title: "RepoMap", cat: "Projects", status: "live", featured: false, coverUrl: "/work/repomap.png", ph: "repo map screenshot",
+    desc: "Visual map of any GitHub repo.", long: "",
+    tags: ["Next.js", "GitHub API", "Vercel"], ...none, ...site("https://repomap-eta.vercel.app"), ...code("https://github.com/AtharvDoiphode/Repomap") },
+  { title: "NailedItBro website", cat: "Projects", status: "live", featured: false, coverUrl: "/work/nailedit.png", ph: "site screenshot",
+    desc: "Studio site for the agency I co-founded.",
+    long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
+    tags: ["Next.js", "Framer Motion", "Branding"], ...none, ...site("https://www.naileditbro.com") },
+  { title: "NailedItBro CRM", cat: "Projects", status: "live", featured: true, coverUrl: "/work/crm.png", ph: "dashboard screenshot",
+    desc: "Internal CRM for leads, clients and income.",
+    long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
+    tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ...none, liveUrl: "https://crm.naileditbro.com", liveLabel: "Team login" },
+  { title: "Oya Kekars", cat: "Projects", status: "github", featured: false, coverUrl: "/work/oyakekars.png", ph: "store screenshot",
+    desc: "Bakery store with WhatsApp ordering and admin.", long: "",
+    tags: ["Next.js", "MongoDB", "JWT", "WhatsApp"], ...none, ...code("https://github.com/AtharvDoiphode/OYA-KEKARS-") },
+  { title: "AI Thumbnail Generator", cat: "Projects", status: "github", featured: false, coverUrl: "/work/thumbnail.png", ph: "generated thumbnail",
+    desc: "Generates YouTube thumbnails from a prompt.", long: "",
+    tags: ["Python", "AI"], ...none, ...code("https://github.com/AtharvDoiphode/ai-thumbnail-generator") },
+  { title: "Weather Now", cat: "Projects", status: "github", featured: false, coverUrl: "/work/weather.png", ph: "app screenshot",
     desc: "Live weather app with a Gradio UI.", long: "",
     tags: ["Python", "Gradio", "API"], ...none, ...code("https://github.com/AtharvDoiphode/weather-now-gradio-app") },
-  { title: "Carto", cat: "Projects", status: "building", featured: false, coverUrl: "", ph: "in progress",
+  { title: "Carto", cat: "Projects", status: "building", featured: false, coverUrl: "/work/carto.png", ph: "in progress",
     desc: "Multi-stop trip planner with group expense split.", long: "",
     tags: ["MERN", "Maps"], ...none },
+  { title: "Stickman Video Engine", cat: "Projects", status: "building", featured: false, coverUrl: "/work/stickman.png", ph: "rendered frame",
+    desc: "Renders stickman videos from a written script.", long: "",
+    tags: ["Node.js", "Video", "Automation"], ...none, ...code("https://github.com/AtharvDoiphode/stickman-video-engine") },
   // Designs
-  { title: "Little House", cat: "Designs", status: "concept", featured: false, coverUrl: "", ph: "design preview",
-    desc: "Website concept designed for a local business.", long: "",
-    tags: [], ...none, ...site("") /* TODO liveUrl */ },
-  { title: "Rao Textile", cat: "Designs", status: "concept", featured: false, coverUrl: "", ph: "design preview",
+  { title: "Rao Textile", cat: "Designs", status: "concept", featured: false, coverUrl: "" /* TODO add /work/raotextile.png */, ph: "design preview",
     desc: "Website concept for a textile factory outlet.", long: "",
-    tags: [], ...none, ...site("") /* TODO liveUrl */ },
+    tags: [], ...none, ...site("https://rao-textiles-demo.vercel.app"), ...code("https://github.com/AtharvDoiphode/Rao_textiles-demo") },
+  { title: "Little House", cat: "Designs", status: "concept", featured: false, coverUrl: "/work/littlehouse.png", ph: "design preview",
+    desc: "Website concept designed for a local business.", long: "",
+    tags: [], ...none, ...site("https://the-little-house-design.vercel.app"), ...code("https://github.com/AtharvDoiphode/The-little-house-design-") },
   // Client work
-  { title: "VCONAGRO", cat: "Client Work", status: "live", featured: true, coverUrl: "/work/vconagro-mobile.png", ph: "site screenshot",
-    desc: "Irrigation brand product site in 3 languages.",
-    long: "Vijay Agro Industries, Solapur. Products, a crop guide, one-tap call and WhatsApp, English/Hindi/Marathi, and an admin panel so the client never touches code.",
-    tags: ["Next.js", "Supabase", "Admin", "i18n"], ...none, ...site("") /* TODO liveUrl */ },
   { title: "Aamrai", cat: "Client Work", status: "live", featured: true, coverUrl: "/work/aamrai.png", ph: "site screenshot",
     desc: "Restaurant site for an Indian kitchen in Tennessee.", long: "",
-    tags: ["Next.js", "Framer Motion"], ...none, ...site("") /* TODO liveUrl */ },
+    tags: ["Next.js", "Framer Motion"], ...none, ...site("https://aamrai-kappa.vercel.app") },
+  { title: "VCONAGRO", cat: "Client Work", status: "building", featured: false, coverUrl: "/work/vconagro.png", ph: "site screenshot",
+    desc: "Irrigation brand product site in 3 languages.",
+    long: "Vijay Agro Industries, Solapur. Products, a crop guide, one-tap call and WhatsApp, English/Hindi/Marathi, and an admin panel so the client never touches code.",
+    tags: ["Next.js", "Supabase", "Admin", "i18n"], ...none, statusLabel: "In delivery" /* repo is private: no code link */ },
   // YouTube
-  { title: "Rulio", cat: "YouTube", status: "live", featured: true, coverUrl: "", ph: "Short still · 9:16",
+  { title: "Rulio", cat: "YouTube", status: "live", featured: true, coverUrl: "/work/rulio.png", ph: "Short still · 9:16",
     desc: "Animated story Shorts made in code and Roblox.", long: "",
-    tags: [], ...none, ...channel("https://www.youtube.com/@rulio.stories") },
-  { title: "Kiko Knows", cat: "YouTube", status: "live", featured: false, coverUrl: "", ph: "Short still · 9:16",
+    tags: [], ...none, ...channel("https://youtube.com/@rulio.stories") },
+  { title: "Kiko Knows", cat: "YouTube", status: "live", featured: false, coverUrl: "/work/kiko.png", ph: "Short still · 9:16",
     desc: "Fun-facts Shorts with an original lip-synced mascot.", long: "",
-    tags: [], ...none, ...channel("https://www.youtube.com/@kikoknowsfacts") },
-  { title: "Moneyville", cat: "YouTube", status: "live", featured: false, coverUrl: "", ph: "reel still · 9:16",
+    tags: [], ...none, ...channel("https://www.youtube.com/channel/UCbwBb0MHl037QB2C0wRJdAQ") },
+  { title: "Moneyville", cat: "YouTube", status: "live", featured: false, coverUrl: "/work/moneyville.png", ph: "reel still · 9:16",
     desc: "Money stories for beginners, as animated reels.", long: "",
-    tags: [], ...none, ...channel("") /* TODO liveUrl: YouTube handle unknown (Instagram: moneyville17) */ },
-  { title: "Stickman Video Engine", cat: "Projects", status: "building", featured: false, coverUrl: "", ph: "rendered frame",
-    desc: "Renders stickman videos from a written script.", long: "",
-    tags: ["Node.js", "Video", "Automation"], ...none, ...code("") /* TODO codeUrl */ },
+    tags: [], ...none, ...channel("https://youtube.com/@moneyville17") },
 ];

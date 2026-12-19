@@ -7,9 +7,9 @@ import { Button, Card, Field, MediaUpload, PageHead, Status, TagInput, Toggle, i
 import { useAdmin } from "@/components/admin/AdminShell";
 
 const CATS = ["Projects", "Designs", "Client Work", "YouTube"] as const;
-const STATUSES = [["live", "Live"], ["building", "In building"], ["concept", "Concept"]] as const;
+const STATUSES = [["live", "Live"], ["building", "In building"], ["concept", "Concept"], ["github", "On GitHub"]] as const;
 const blank: Omit<AdminProject, "id" | "slug" | "order"> = {
-  title: "", cat: "Projects", status: "live", desc: "", long: "", tags: [], liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "",
+  title: "", cat: "Projects", status: "live", statusLabel: "", desc: "", long: "", tags: [], liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "",
   ph: "", coverUrl: "", videoUrl: "", featured: false, published: false,
 };
 
@@ -32,7 +32,7 @@ export default function ProjectEditor() {
         if (!p) return setMsg({ kind: "error", text: "That project no longer exists." });
         const { id: _i, slug: _s, order: _o, ...rest } = p;
         void _i; void _s; void _o;
-        setForm({ ...rest, status: rest.status ?? "live" });
+        setForm({ ...rest, status: rest.status ?? "live", statusLabel: rest.statusLabel ?? "" });
       })
       .catch((e) => setMsg({ kind: "error", text: e.message }));
   }, [id, isNew]);
@@ -109,6 +109,9 @@ export default function ProjectEditor() {
               ))}
             </div>
           </div>
+          <Field label="Pill text" hint="optional, replaces the status text (e.g. In delivery)" error={fields.statusLabel}>
+            <input value={form.statusLabel} onChange={(e) => set("statusLabel", e.target.value)} maxLength={20} className={inputCls} />
+          </Field>
           <Field label="Short description" hint={`${form.desc.length}/200`} error={fields.desc}>
             <input value={form.desc} onChange={(e) => set("desc", e.target.value)} maxLength={200} placeholder="One line for the card" className={inputCls} />
           </Field>
@@ -140,7 +143,7 @@ export default function ProjectEditor() {
             <MediaUpload kind="video" value={form.videoUrl} onChange={(u) => set("videoUrl", u)} label="short clips work best" aspect="16/9" />
           </Card>
           <Card className="px-[22px] py-2">
-            <Toggle checked={form.featured} onChange={(v) => set("featured", v)} label="Featured" sub="Show first in its category on the homepage" />
+            <Toggle checked={form.featured} onChange={(v) => set("featured", v)} label="Featured" sub="Marked ★ in the admin list" />
             <Toggle checked={form.published} onChange={(v) => set("published", v)} label="Published" sub="Visible on the live site" />
           </Card>
           {!isNew && (

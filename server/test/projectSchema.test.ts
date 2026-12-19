@@ -11,7 +11,7 @@ test("accepts a new category and defaults status to live", () => {
 });
 
 test("accepts every status", () => {
-  for (const status of ["live", "building", "concept"]) assert.equal(projectSchema.parse({ ...base, status }).status, status);
+  for (const status of ["live", "building", "concept", "github"]) assert.equal(projectSchema.parse({ ...base, status }).status, status);
   assert.equal(projectSchema.safeParse({ ...base, status: "done" }).success, false);
 });
 

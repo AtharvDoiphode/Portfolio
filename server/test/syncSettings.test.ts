@@ -30,7 +30,7 @@ test("dry run shows old vs new and writes nothing", async () => {
   assert.equal(mem.writes(), 0);
   assert.equal(r.old.services[0].title, "AI videos for brands");
   assert.equal(r.next.services.length, 3);
-  assert.deepEqual(r.next.stats.map((s) => s.value), ["8.28", "9", "2", "3"]);
+  assert.deepEqual(r.next.stats.map((s) => s.value), ["8.28", "8", "2", "3"]);
   assert.deepEqual(doc, oldDoc()); // untouched
 });
 

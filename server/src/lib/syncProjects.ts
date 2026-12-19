@@ -12,8 +12,8 @@ export interface ProjectStore {
 export type StoredProject = Omit<Partial<SeedProject>, "cat"> & { id: string; slug: string; title: string; cat: string; order?: number }; // cat may be a retired one
 
 // Retired projects, matched case-insensitively anywhere in the title.
-const RETIRED_TITLES = ["cutpro", "oya kekars", "productmotion ai", "john's journey", "habit tracker", "client tracker", "energy-aware droo"];
-const FIELDS = ["title", "cat", "status", "desc", "long", "tags", "ph", "liveUrl", "liveLabel", "codeUrl", "codeLabel", "coverUrl", "featured"] as const;
+const RETIRED_TITLES = ["cutpro", "productmotion ai", "john's journey", "habit tracker", "client tracker", "energy-aware droo"];
+const FIELDS = ["title", "cat", "status", "statusLabel", "desc", "long", "tags", "ph", "liveUrl", "liveLabel", "codeUrl", "codeLabel", "coverUrl", "featured"] as const;
 
 export const isRetired = (p: { title: string; cat: string }) =>
   (OLD_CATEGORIES as readonly string[]).includes(p.cat) || RETIRED_TITLES.some((t) => p.title.toLowerCase().includes(t));
