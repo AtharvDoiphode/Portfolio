@@ -13,7 +13,9 @@
     "seed": "tsx src/seed.ts",
     "hash-password": "tsx scripts/hash-password.ts",
     "smoke": "tsx scripts/smoke.ts",
-    "typecheck": "tsc -p tsconfig.scripts.json"
+    "typecheck": "tsc -p tsconfig.scripts.json",
+    "sync-projects": "tsx src/sync-projects.ts",
+    "test": "node --import tsx --test \"test/**/*.test.ts\""
   },
   "dependencies": {
     "@types/cookie-parser": "^1.4.10",

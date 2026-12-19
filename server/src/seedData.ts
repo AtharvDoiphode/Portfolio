@@ -1,9 +1,11 @@
-/** The content currently on the live design. Used by `npm run seed`. */
+/** The content currently on the live design. Used by `npm run seed` and `npm run sync-projects`. */
+import type { Category, Status } from "./models/Project.js";
+
 export const settings = {
   key: "main",
   profile: {
     name: "Atharv Doiphode",
-    headline: "Full-stack developer, UI/UX designer and AI video creator",
+    headline: "Full-Stack Developer · Co-founder, NailedItBro",
     location: "Pune, India",
     email: "doiphodeatharva750@gmail.com",
     photoUrl: "",
@@ -11,10 +13,10 @@ export const settings = {
     aboutPhotoUrl: "",
   },
   services: [
-    { glyph: "</>", hue: 25, title: "Websites for local businesses", short: "Websites for local businesses", desc: "Fast, mobile-first sites with ordering, booking and an admin panel you can run yourself." },
-    { glyph: "▶", hue: 300, title: "AI videos for brands", short: "AI videos: cartoon, UGC, product", desc: "Cartoon, UGC-style and product videos, made with AI and cut for Reels." },
-    { glyph: "▦", hue: 150, title: "Excel trackers & dashboards", short: "Excel trackers and dashboards", desc: "Client trackers and dashboards that replace scattered sheets and notes." },
-    { glyph: "@", hue: 85, title: "Instagram business setup", short: "Instagram business setup", desc: "Profile, bio, highlights and a posting setup for small businesses." },
+    { glyph: "</>", hue: 25, title: "Websites for businesses", short: "Websites & Apps", desc: "Fast, mobile-first sites with booking, ordering and an admin panel you can run yourself." },
+    { glyph: "▦", hue: 300, title: "Apps & CRM dashboards", short: "CRM Dashboards", desc: "Internal tools for leads, clients and income, with a private login for your team." },
+    { glyph: "◐", hue: 150, title: "UI/UX design", short: "UI/UX Design", desc: "Figma designs and clickable prototypes before a line of code is written." },
+    { glyph: "▶", hue: 85, title: "YouTube animation", short: "YouTube", desc: "Animated Shorts and story channels, built in code." },
   ],
   // From the résumé. An item ending in "(familiar)" shows with a dashed outline on the site.
   skills: [
@@ -22,54 +24,95 @@ export const settings = {
     { group: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Framer Motion"] },
     { group: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
     { group: "Databases", items: ["MongoDB", "MySQL"] },
-    { group: "AI / ML", items: ["PyTorch", "Deep reinforcement learning", "Prompt engineering", "AI video generation", "Scikit-learn (familiar)"] },
+    { group: "AI / ML", items: ["PyTorch", "Deep reinforcement learning", "Prompt engineering", "Scikit-learn (familiar)"] },
     { group: "Data analytics", items: ["Pandas", "NumPy", "Matplotlib", "Seaborn (familiar)", "Power BI (familiar)"] },
-    { group: "Tools & deployment", items: ["Git", "GitHub", "Postman", "Vercel", "Cloudinary", "Figma", "Excel", "Docker (familiar)"] },
+    { group: "Tools & deployment", items: ["Git", "GitHub", "Postman", "Vercel", "Cloudinary", "Figma", "Docker (familiar)"] },
     { group: "AI tools", items: ["Claude", "ChatGPT", "Gemini", "Google Flow"] },
   ],
   // Only real numbers.
   stats: [
     { value: "8.28", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
-    { value: "3", label: "full-stack apps built: Oya Kekars, CutPro and PeerLearn" },
+    { value: "3", label: "full-stack apps built: SpeakUp, NailedItBro CRM and PeerLearn" },
     { value: "30k", label: "wireless channel samples tested in my DROO research" },
-    { value: "4", label: "freelance clients in my first month: websites + AI video" },
+    { value: "4", label: "freelance clients in my first month" },
   ],
   links: [
     { g: "GH", hue: -1, name: "GitHub", sub: "Code and projects", href: "https://github.com/atharvdoiphode" },
     { g: "in", hue: 250, name: "LinkedIn", sub: "Experience and updates", href: "https://linkedin.com/in/atharv-doiphode-07045125a" },
-    { g: "IG", hue: 300, name: "ProductMotion AI", sub: "Instagram · client enquiries", href: "https://www.instagram.com/productmotionai" },
-    { g: "IG", hue: 25, name: "John Fitness For U", sub: "Instagram · AI work", href: "https://www.instagram.com/johnfitnessforu" },
-    { g: "IG", hue: 150, name: "Weblinq", sub: "Instagram · websites and video", href: "https://www.instagram.com/weblinq_4" },
+    { g: "YT", hue: 300, name: "Rulio", sub: "YouTube · animated stories", href: "https://www.youtube.com/@rulio.stories" },
+    { g: "YT", hue: 85, name: "Kiko Knows", sub: "YouTube · fun-facts Shorts", href: "https://www.youtube.com/@kikoknowsfacts" },
+    { g: "↗", hue: 25, name: "NailedItBro", sub: "The studio I co-founded", href: "https://naileditbro.com" },
   ],
 };
 
-export type SeedProject = { title: string; cat: "Websites" | "AI Videos" | "Excel" | "Research"; desc: string; tags: string[]; ph: string; long: string;
-  liveUrl: string; liveLabel: string; codeUrl: string; codeLabel: string; featured?: boolean };
+export type SeedProject = {
+  title: string; cat: Category; status: Status; desc: string; long: string; tags: string[]; ph: string;
+  liveUrl: string; liveLabel: string; codeUrl: string; codeLabel: string; coverUrl: string; featured: boolean;
+};
 
+const site = (url: string) => ({ liveUrl: url, liveLabel: url ? "Visit site" : "" });
+const code = (url: string) => ({ codeUrl: url, codeLabel: url ? "View code" : "" });
+const channel = (url: string) => ({ liveUrl: url, liveLabel: url ? "Watch on YouTube" : "" });
+const none = { liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "" };
+
+// TODO links are left empty on purpose: fill them here (then run sync-projects) or in /admin.
+// Order matters: it is the order inside each tab, after featured projects.
 export const projects: SeedProject[] = [
-  { title: "Oya Kekars", cat: "Websites", desc: "Bakery e-commerce with WhatsApp ordering and a JWT admin.", tags: ["Next.js", "MongoDB", "JWT", "WhatsApp"], ph: "storefront screenshot",
-    long: "An online store for a home bakery. Customers browse the menu and send their order straight to WhatsApp; the owner manages products and orders from a JWT-secured admin panel.",
-    liveUrl: "https://oya-kekars.vercel.app/", liveLabel: "Visit site", codeUrl: "https://github.com/AtharvDoiphode/OYA-KEKARS-", codeLabel: "View code", featured: true },
-  { title: "CutPro", cat: "Websites", desc: "Salon appointments with a live queue.", tags: ["Appointments", "Live queue"], ph: "booking flow screenshot",
-    long: "A booking site for salons. Clients book a slot and can see the live queue, so they arrive when their chair is ready.",
-    liveUrl: "https://github.com/AtharvDoiphode/CutPro", liveLabel: "View code", codeUrl: "", codeLabel: "" },
-  { title: "PeerLearn", cat: "Websites", desc: "Real-time learning platform built on WebRTC.", tags: ["WebRTC", "Real-time"], ph: "session room screenshot",
-    long: "A platform where students learn together in real time, with peer-to-peer video sessions over WebRTC.",
-    liveUrl: "https://github.com/AtharvDoiphode/peerlearn", liveLabel: "View code", codeUrl: "", codeLabel: "" },
-  { title: "ProductMotion AI", cat: "AI Videos", desc: "AI product reels for brands.", tags: ["Product", "Reels", "AI video"], ph: "reel still · 9:16",
-    long: "Short product reels for brands, generated and edited with AI video tools and cut for Instagram.",
-    liveUrl: "https://www.instagram.com/productmotionai", liveLabel: "Watch reels", codeUrl: "/contact", codeLabel: "Work with me" },
-  { title: "John's Journey", cat: "AI Videos", desc: "An animated AI fitness series.", tags: ["Cartoon", "Series", "Fitness"], ph: "episode still · 9:16",
-    long: "An animated fitness series following John, made episode by episode with AI tools.",
-    liveUrl: "https://www.instagram.com/johnfitnessforu", liveLabel: "Watch series", codeUrl: "/contact", codeLabel: "Work with me" },
-  { title: "Business client tracker", cat: "Excel", desc: "Dashboard for tracking clients, work and payments.", tags: ["Excel", "Dashboard"], ph: "dashboard screenshot",
-    long: "A client tracker with a summary dashboard for a small business, built in Excel.",
-    liveUrl: "/contact", liveLabel: "Request one", codeUrl: "", codeLabel: "" },
-  { title: "Personal habit tracker", cat: "Excel", desc: "Daily habit tracking with a progress dashboard.", tags: ["Excel", "Dashboard"], ph: "tracker screenshot",
-    long: "A personal habit tracker with daily check-ins and a dashboard that shows progress over time.",
-    liveUrl: "/contact", liveLabel: "Request one", codeUrl: "", codeLabel: "" },
-  { title: "Energy-Aware DROO", cat: "Research", desc: "Energy-aware offloading for mobile edge computing.", tags: ["PyTorch", "Python", "MEC"], ph: "results chart",
-    long: "Research on energy-aware deep reinforcement learning for computation offloading in mobile edge computing, trained on 30k channel samples.",
-    liveUrl: "/contact", liveLabel: "Get in touch", codeUrl: "", codeLabel: "" },
+  // Websites
+  { title: "SpeakUp: AI English Tutor", cat: "Websites", status: "live", featured: true, coverUrl: "", ph: "app screenshot",
+    desc: "AI tutor that corrects grammar while you speak.",
+    long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
+    tags: ["Next.js", "Node.js", "MongoDB", "AI"], ...none, ...site("") /* TODO liveUrl */ },
+  { title: "NailedItBro CRM", cat: "Websites", status: "live", featured: true, coverUrl: "/work/crm.png", ph: "dashboard screenshot",
+    desc: "Internal CRM for leads, clients and income.",
+    long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
+    tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ...none /* login-only, no public link */ },
+  { title: "NailedItBro website", cat: "Websites", status: "live", featured: false, coverUrl: "/work/nailedit.png", ph: "site screenshot",
+    desc: "Studio site for the agency I co-founded.",
+    long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
+    tags: ["Next.js", "Framer Motion", "Branding"], ...none, ...site("https://naileditbro.com") },
+  { title: "RepoMap", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "repo map screenshot",
+    desc: "Visual map of any GitHub repo.", long: "",
+    tags: ["Next.js", "GitHub API", "Vercel"], ...none, ...site("https://repomap-eta.vercel.app") },
+  { title: "AI Thumbnail Generator", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "generated thumbnail",
+    desc: "Generates YouTube thumbnails from a prompt.", long: "",
+    tags: ["Python", "AI"], ...none, ...code("https://github.com/AtharvDoiphode/ai-thumbnail-generator") },
+  { title: "PeerLearn", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "session room screenshot",
+    desc: "Real-time learning rooms with chat and video.",
+    long: "Socket.IO chat, WebRTC video calls and JWT auth on MongoDB.",
+    tags: ["Socket.IO", "WebRTC", "JWT", "MongoDB"], ...none, ...code("https://github.com/AtharvDoiphode/peerlearn") },
+  { title: "Weather Now", cat: "Websites", status: "live", featured: false, coverUrl: "", ph: "app screenshot",
+    desc: "Live weather app with a Gradio UI.", long: "",
+    tags: ["Python", "Gradio", "API"], ...none, ...code("https://github.com/AtharvDoiphode/weather-now-gradio-app") },
+  { title: "Carto", cat: "Websites", status: "building", featured: false, coverUrl: "", ph: "in progress",
+    desc: "Multi-stop trip planner with group expense split.", long: "",
+    tags: ["MERN", "Maps"], ...none },
+  // Designs
+  { title: "Little House", cat: "Designs", status: "concept", featured: false, coverUrl: "", ph: "design preview",
+    desc: "Website concept designed for a local business.", long: "",
+    tags: [], ...none, ...site("") /* TODO liveUrl */ },
+  { title: "Rao Textile", cat: "Designs", status: "concept", featured: false, coverUrl: "", ph: "design preview",
+    desc: "Website concept for a textile factory outlet.", long: "",
+    tags: [], ...none, ...site("") /* TODO liveUrl */ },
+  // Client work
+  { title: "VCONAGRO", cat: "Client Work", status: "live", featured: true, coverUrl: "/work/vconagro-mobile.png", ph: "site screenshot",
+    desc: "Irrigation brand product site in 3 languages.",
+    long: "Vijay Agro Industries, Solapur. Products, a crop guide, one-tap call and WhatsApp, English/Hindi/Marathi, and an admin panel so the client never touches code.",
+    tags: ["Next.js", "Supabase", "Admin", "i18n"], ...none, ...site("") /* TODO liveUrl */ },
+  { title: "Aamrai", cat: "Client Work", status: "live", featured: true, coverUrl: "/work/aamrai.png", ph: "site screenshot",
+    desc: "Restaurant site for an Indian kitchen in Tennessee.", long: "",
+    tags: ["Next.js", "Framer Motion"], ...none, ...site("") /* TODO liveUrl */ },
+  // YouTube
+  { title: "Rulio", cat: "YouTube", status: "live", featured: true, coverUrl: "", ph: "Short still · 9:16",
+    desc: "Animated story Shorts made in code and Roblox.", long: "",
+    tags: [], ...none, ...channel("https://www.youtube.com/@rulio.stories") },
+  { title: "Kiko Knows", cat: "YouTube", status: "live", featured: false, coverUrl: "", ph: "Short still · 9:16",
+    desc: "Fun-facts Shorts with an original lip-synced mascot.", long: "",
+    tags: [], ...none, ...channel("https://www.youtube.com/@kikoknowsfacts") },
+  { title: "Moneyville", cat: "YouTube", status: "live", featured: false, coverUrl: "", ph: "reel still · 9:16",
+    desc: "Money stories for beginners, as animated reels.", long: "",
+    tags: [], ...none, ...channel("") /* TODO liveUrl: YouTube handle unknown (Instagram: moneyville17) */ },
+  { title: "Stickman Video Engine", cat: "YouTube", status: "building", featured: false, coverUrl: "", ph: "rendered frame",
+    desc: "Renders stickman videos from a written script.", long: "",
+    tags: ["Node.js", "Video", "Automation"], ...none, ...code("") /* TODO codeUrl */ },
 ];
-

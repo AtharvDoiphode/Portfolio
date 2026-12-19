@@ -13,11 +13,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Atharv Doiphode · Full-stack developer & AI video creator",
+  title: "Atharv Doiphode · Full-Stack Developer · Co-founder, NailedItBro",
   description:
-    "Full-stack developer, AI video creator and UI/UX designer from Pune, India. Websites for local businesses, AI videos for brands, Excel dashboards and Instagram setup.",
+    "Full-stack developer and UI/UX designer from Pune, India. Websites, apps and CRM dashboards for businesses, and animated YouTube channels.",
   openGraph: {
-    title: "Atharv Doiphode · Full-stack developer & AI video creator",
+    title: "Atharv Doiphode · Full-Stack Developer · Co-founder, NailedItBro",
     description: "I build things people actually use.",
     type: "website",
   },

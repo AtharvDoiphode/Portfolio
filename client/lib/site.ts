@@ -1,7 +1,7 @@
 import "server-only";
 import {
   SITE, chip, projects as staticProjects, services as staticServices, skills as staticSkills,
-  stats as staticStats, findMe as staticLinks, defaultPhotos, withDefaultCover, type Project, type Category,
+  stats as staticStats, findMe as staticLinks, defaultPhotos, withDefaultCover, categories, type Project, type Category, type Status,
 } from "./data";
 
 /** Everything the public pages need. Comes from the API; falls back to lib/data.ts if the API is down or empty. */
@@ -19,6 +19,11 @@ const API = process.env.API_URL?.replace(/\/$/, "");
 const NEUTRAL = "#F7F3F5";
 const hueColor = (h: number) => (h < 0 ? NEUTRAL : chip(h));
 
+// Only https links or same-site paths ever reach an href (the API validates too; this guards older rows).
+const safeHref = (u: unknown): u is string => typeof u === "string" && /^(https:\/\/|\/(?!\/))/.test(u);
+// Featured projects lead their category (sort is stable, so the admin's order is kept inside each group).
+const featuredFirst = (list: Project[]) => [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+
 function parseStat(value: string, label: string) {
   const m = /^\s*(\d+(?:\.\d+)?)\s*(.*)$/.exec(value);
   if (!m) return { to: 0, decimals: 0, suffix: value, label };
@@ -27,12 +32,12 @@ function parseStat(value: string, label: string) {
 
 export function fallbackSite(): SiteData {
   return {
-    profile: { name: SITE.name, headline: "Full-stack developer, UI/UX designer and AI video creator", location: SITE.location, email: SITE.email, ...defaultPhotos },
+    profile: { name: SITE.name, headline: "Full-Stack Developer · Co-founder, NailedItBro", location: SITE.location, email: SITE.email, ...defaultPhotos },
     services: staticServices,
     skills: staticSkills,
     stats: staticStats,
     links: staticLinks,
-    projects: staticProjects.map(withDefaultCover),
+    projects: featuredFirst(staticProjects.map(withDefaultCover)),
     resumeHref: SITE.resume,
   };
 }
@@ -42,17 +47,15 @@ function fromApi(json: any): SiteData | null {
   const s = json?.settings;
   if (!s) return null; // database not seeded yet
   const base = fallbackSite();
-  const projects: Project[] = (json.projects ?? []).map((p: any) => {
+  const projects: Project[] = (json.projects ?? []).filter((p: any) => categories.includes(p.cat)).map((p: any) => {
     const links = [] as Project["links"];
-    if (p.liveUrl) links.push({ label: p.liveLabel || (/^https?:/.test(p.liveUrl) ? "Visit site" : "Learn more"), href: p.liveUrl });
-    if (p.codeUrl) links.push({ label: p.codeLabel || "View code", href: p.codeUrl });
+    if (safeHref(p.liveUrl)) links.push({ label: p.liveLabel || (/^https?:/.test(p.liveUrl) ? "Visit site" : "Learn more"), href: p.liveUrl });
+    if (safeHref(p.codeUrl)) links.push({ label: p.codeLabel || "View code", href: p.codeUrl });
     return withDefaultCover({
-      id: p.id, cat: p.cat as Category, title: p.title, desc: p.desc ?? "", tags: p.tags ?? [], ph: p.ph ?? "",
-      long: p.long || p.desc || "", links, coverUrl: p.coverUrl || undefined, videoUrl: p.videoUrl || undefined, featured: !!p.featured,
+      id: p.id, cat: p.cat as Category, status: (["live", "building", "concept"].includes(p.status) ? p.status : "live") as Status, title: p.title, desc: p.desc ?? "", tags: p.tags ?? [], ph: p.ph ?? "",
+      long: p.long || p.desc || "", links, coverUrl: safeHref(p.coverUrl) ? p.coverUrl : undefined, videoUrl: safeHref(p.videoUrl) ? p.videoUrl : undefined, featured: !!p.featured,
     });
   });
-  // Featured projects lead their category (sort is stable, so the admin's order is kept inside each group).
-  projects.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   return {
     profile: { ...base.profile, ...Object.fromEntries(Object.entries(s.profile ?? {}).filter(([, v]) => v !== "")) } as SiteData["profile"],
     services: (s.services ?? []).map((x: any, i: number) => ({
@@ -61,7 +64,7 @@ function fromApi(json: any): SiteData | null {
     skills: (s.skills ?? []).map((g: any) => ({ group: String(g.group ?? ""), items: g.items ?? [] })),
     stats: (s.stats ?? []).map((x: any) => parseStat(String(x.value ?? ""), x.label ?? "")),
     links: (s.links ?? []).map((l: any) => ({ g: l.g || "↗", c: hueColor(l.hue ?? 250), name: l.name, sub: l.sub ?? "", href: l.href })),
-    projects,
+    projects: featuredFirst(projects),
     resumeHref: SITE.resume,
   };
 }

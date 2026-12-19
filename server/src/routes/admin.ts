@@ -7,7 +7,7 @@ import { uniqueSlug } from "../lib/slug.js";
 import { requireAdmin, requireCsrfHeader } from "../middleware/auth.js";
 import { HttpError } from "../middleware/error.js";
 import { Message } from "../models/Message.js";
-import { CATEGORIES, Project } from "../models/Project.js";
+import { Project, projectSchema } from "../models/Project.js";
 import { Resume } from "../models/Resume.js";
 import { Settings } from "../models/Settings.js";
 
@@ -28,23 +28,8 @@ adminRouter.get("/overview", async (_req, res) => {
 });
 
 /* ---------- Projects ---------- */
-const url = z.string().trim().max(500).refine((v) => v === "" || /^(https?:\/\/|\/)/.test(v), "Must start with https:// or /");
-const projectSchema = z.object({
-  title: z.string().trim().min(1, "Title is required").max(120),
-  cat: z.enum(CATEGORIES),
-  desc: z.string().trim().max(200).default(""),
-  long: z.string().trim().max(2000).default(""),
-  tags: z.array(z.string().trim().min(1).max(30)).max(10).default([]),
-  liveUrl: url.default(""),
-  liveLabel: z.string().trim().max(40).default(""),
-  codeUrl: url.default(""),
-  codeLabel: z.string().trim().max(40).default(""),
-  ph: z.string().trim().max(80).default(""),
-  coverUrl: url.default(""),
-  videoUrl: url.default(""),
-  featured: z.boolean().default(false),
-  published: z.boolean().default(false),
-});
+// Settings images and links: https, or a same-site path ("/x", never protocol-relative "//host").
+const url = z.string().trim().max(500).refine((v) => v === "" || /^(https:\/\/|\/(?!\/))/.test(v), "Must start with https:// or /");
 
 adminRouter.get("/projects", async (_req, res) => {
   const list = await Project.find().sort({ order: 1, createdAt: -1 });

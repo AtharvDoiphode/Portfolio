@@ -73,8 +73,9 @@ export function ProjectModal({
             />
           ) : (
             <div
+              {...(project.coverUrl ? { role: "img", "aria-label": `Screenshot of ${project.title}` } : {})}
               className="flex aspect-[4/3] items-end rounded-[20px] p-3.5 font-mono text-xs text-mute-l"
-              style={project.coverUrl ? { backgroundImage: `url("${img(project.coverUrl, 1000)}")`, backgroundSize: "cover", backgroundPosition: project.coverPos ?? "center" } : { background: covers[project.cat] }}
+              style={project.coverUrl ? { backgroundImage: `url("${img(project.coverUrl, 1000)}")`, backgroundSize: "cover", backgroundPosition: project.coverPos ?? "top" } : { background: covers[project.cat] }}
             >
               {!project.coverUrl && project.ph}
             </div>

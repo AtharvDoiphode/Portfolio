@@ -11,9 +11,6 @@ export const SITE = {
   links: {
     github: "https://github.com/atharvdoiphode",
     linkedin: "https://linkedin.com/in/atharv-doiphode-07045125a",
-    productmotion: "https://www.instagram.com/productmotionai",
-    johnfitness: "https://www.instagram.com/johnfitnessforu",
-    weblinq: "https://www.instagram.com/weblinq_4",
   },
 };
 
@@ -27,10 +24,10 @@ export const heroPhrases = [
 export const introText = "Full-Stack Developer · Co-founder, NailedItBro";
 
 export const services = [
-  { n: "01", glyph: "</>", chip: C.coral, title: "Websites for local businesses", short: "Websites & Apps", desc: "Fast, mobile-first sites with ordering, booking and an admin panel you can run yourself." },
-  { n: "02", glyph: "▶", chip: C.lilac, title: "AI videos for brands", short: "CRM Dashboards", desc: "Cartoon, UGC-style and product videos, made with AI and cut for Reels." },
-  { n: "03", glyph: "▦", chip: C.green, title: "Excel trackers & dashboards", short: "UI/UX Design", desc: "Client trackers and dashboards that replace scattered sheets and notes." },
-  { n: "04", glyph: "@", chip: C.yellow, title: "Instagram business setup", short: "YouTube", desc: "Profile, bio, highlights and a posting setup for small businesses." },
+  { n: "01", glyph: "</>", chip: C.coral, title: "Websites for businesses", short: "Websites & Apps", desc: "Fast, mobile-first sites with booking, ordering and an admin panel you can run yourself." },
+  { n: "02", glyph: "▦", chip: C.lilac, title: "Apps & CRM dashboards", short: "CRM Dashboards", desc: "Internal tools for leads, clients and income, with a private login for your team." },
+  { n: "03", glyph: "◐", chip: C.green, title: "UI/UX design", short: "UI/UX Design", desc: "Figma designs and clickable prototypes before a line of code is written." },
+  { n: "04", glyph: "▶", chip: C.yellow, title: "YouTube animation", short: "YouTube", desc: "Animated Shorts and story channels, built in code." },
 ];
 
 export const roles = [
@@ -53,29 +50,37 @@ export const barcode = [2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 1, 3, 2, 1, 4, 1, 1, 2, 1,
 // Only real numbers. `to` is what the counter ends on.
 export const stats = [
   { to: 8.28, decimals: 2, suffix: "", label: "CGPA in B.Tech Computer Science Engineering, VIIT Pune" },
-  { to: 3, decimals: 0, suffix: "", label: "full-stack apps built: Oya Kekars, CutPro and PeerLearn" },
+  { to: 3, decimals: 0, suffix: "", label: "full-stack apps built: SpeakUp, NailedItBro CRM and PeerLearn" },
   { to: 30, decimals: 0, suffix: "k", label: "wireless channel samples tested in my DROO research" },
-  { to: 4, decimals: 0, suffix: "", label: "freelance clients in my first month: websites + AI video" },
+  { to: 4, decimals: 0, suffix: "", label: "freelance clients in my first month" },
 ];
 
 export const tools = ["Next.js", "React", "Node.js", "MongoDB", "TypeScript", "Python", "PyTorch", "Tailwind", "Framer Motion", "Cloudinary", "Google Flow", "Claude", "ChatGPT", "Gemini", "Figma"];
 export const toolDots = [C.coral, C.lilac, C.green, C.yellow];
 
-export type Category = "Websites" | "AI Videos" | "Excel" | "Research";
-export const categories: Category[] = ["Websites", "AI Videos", "Excel", "Research"];
+export type Category = "Websites" | "Designs" | "Client Work" | "YouTube";
+export const categories: Category[] = ["Websites", "Designs", "Client Work", "YouTube"];
+
+export type Status = "live" | "building" | "concept";
+export const statusMeta: Record<Status, { label: string; dot: string }> = {
+  live: { label: "Live", dot: C.green },
+  building: { label: "In building", dot: C.yellow },
+  concept: { label: "Concept", dot: C.lilac },
+};
 
 const stripe = (a: string, b: string) => `repeating-linear-gradient(135deg,${a} 0 1px,${b} 1px 10px)`;
 export const covers: Record<Category, string> = {
-  Websites: stripe("#E9C9B9", "#F2D9CC"),
-  "AI Videos": stripe("#D5C8F0", "#E3D9F6"),
-  Excel: stripe("#BFE3CB", "#D3EDDB"),
-  Research: stripe("#EADBA6", "#F2E7BF"),
+  Websites: stripe("#E9C9B9", "#F2D9CC"), // coral
+  Designs: stripe("#D5C8F0", "#E3D9F6"), // lilac
+  "Client Work": stripe("#BFE3CB", "#D3EDDB"), // green
+  YouTube: stripe("#EADBA6", "#F2E7BF"), // yellow
 };
 
 export interface ProjectLink { label: string; href: string }
 export interface Project {
   id: string;
   cat: Category;
+  status: Status;
   title: string;
   desc: string;
   tags: string[];
@@ -97,14 +102,7 @@ export const defaultPhotos = {
 
 // Bundled project covers, keyed by project title, shown until a cover is uploaded in /admin.
 export const defaultCovers: Record<string, { url: string; pos?: string }> = {
-  "Oya Kekars": { url: "/images/projects/oya-kekars.png", pos: "50% 52%" },
-  CutPro: { url: "/images/projects/cutpro.png" },
   PeerLearn: { url: "/images/projects/peerlearn.png" },
-  "ProductMotion AI": { url: "/images/projects/productmotion.png", pos: "50% 30%" },
-  "John's Journey": { url: "/images/projects/johns-journey.png", pos: "50% 10%" },
-  "Business client tracker": { url: "/images/projects/client-tracker.png" },
-  "Personal habit tracker": { url: "/images/projects/habit-tracker.png" },
-  "Energy-Aware DROO": { url: "/images/projects/droo.png" },
 };
 
 /** Fills in the bundled cover for a project that has no uploaded one. */
@@ -114,69 +112,126 @@ export const withDefaultCover = (p: Project): Project => {
   return d ? { ...p, coverUrl: d.url, coverPos: d.pos } : p;
 };
 
+// Mirrors server/src/seedData.ts (featured first inside each tab is applied in lib/site.ts).
 export const projects: Project[] = [
   {
-    id: "oya-kekars", cat: "Websites", title: "Oya Kekars",
-    desc: "Bakery e-commerce with WhatsApp ordering and a JWT admin.",
-    tags: ["Next.js", "MongoDB", "JWT", "WhatsApp"], ph: "storefront screenshot",
-    long: "An online store for a home bakery. Customers browse the menu and send their order straight to WhatsApp; the owner manages products and orders from a JWT-secured admin panel.",
-    links: [{ label: "Visit site", href: "https://oya-kekars.vercel.app/" }, { label: "View code", href: "https://github.com/AtharvDoiphode/OYA-KEKARS-" }],
+    id: "speakup-ai-english-tutor", cat: "Websites", status: "live", title: "SpeakUp: AI English Tutor", featured: true,
+    desc: "AI tutor that corrects grammar while you speak.",
+    long: "Speaking, grammar, essay checking and read-aloud coaching in one app. Built for my family with login and a real backend.",
+    tags: ["Next.js", "Node.js", "MongoDB", "AI"], ph: "app screenshot",
+    links: [],
   },
   {
-    id: "cutpro", cat: "Websites", title: "CutPro",
-    desc: "Salon appointments with a live queue.",
-    tags: ["Appointments", "Live queue"], ph: "booking flow screenshot",
-    long: "A booking site for salons. Clients book a slot and can see the live queue, so they arrive when their chair is ready.",
-    links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/CutPro" }],
+    id: "naileditbro-crm", cat: "Websites", status: "live", title: "NailedItBro CRM", featured: true, coverUrl: "/work/crm.png",
+    desc: "Internal CRM for leads, clients and income.",
+    long: "Built for our 4-founder studio: leads, clients, projects and finance with an equal income split. Private login for the team.",
+    tags: ["Next.js", "MongoDB", "Auth", "Dashboard"], ph: "dashboard screenshot",
+    links: [],
   },
   {
-    id: "peerlearn", cat: "Websites", title: "PeerLearn",
-    desc: "Real-time learning platform built on WebRTC.",
-    tags: ["WebRTC", "Real-time"], ph: "session room screenshot",
-    long: "A platform where students learn together in real time, with peer-to-peer video sessions over WebRTC.",
+    id: "naileditbro-website", cat: "Websites", status: "live", title: "NailedItBro website", coverUrl: "/work/nailedit.png",
+    desc: "Studio site for the agency I co-founded.",
+    long: "Landing site for NailedItBro, a 4-founder digital studio building websites, apps and automation.",
+    tags: ["Next.js", "Framer Motion", "Branding"], ph: "site screenshot",
+    links: [{ label: "Visit site", href: "https://naileditbro.com" }],
+  },
+  {
+    id: "repomap", cat: "Websites", status: "live", title: "RepoMap",
+    desc: "Visual map of any GitHub repo.",
+    long: "Visual map of any GitHub repo.",
+    tags: ["Next.js", "GitHub API", "Vercel"], ph: "repo map screenshot",
+    links: [{ label: "Visit site", href: "https://repomap-eta.vercel.app" }],
+  },
+  {
+    id: "ai-thumbnail-generator", cat: "Websites", status: "live", title: "AI Thumbnail Generator",
+    desc: "Generates YouTube thumbnails from a prompt.",
+    long: "Generates YouTube thumbnails from a prompt.",
+    tags: ["Python", "AI"], ph: "generated thumbnail",
+    links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/ai-thumbnail-generator" }],
+  },
+  {
+    id: "peerlearn", cat: "Websites", status: "live", title: "PeerLearn",
+    desc: "Real-time learning rooms with chat and video.",
+    long: "Socket.IO chat, WebRTC video calls and JWT auth on MongoDB.",
+    tags: ["Socket.IO", "WebRTC", "JWT", "MongoDB"], ph: "session room screenshot",
     links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/peerlearn" }],
   },
   {
-    id: "productmotion", cat: "AI Videos", title: "ProductMotion AI",
-    desc: "AI product reels for brands.",
-    tags: ["Product", "Reels", "AI video"], ph: "reel still · 9:16",
-    long: "Short product reels for brands, generated and edited with AI video tools and cut for Instagram.",
-    links: [{ label: "Watch reels", href: SITE.links.productmotion }, { label: "Work with me", href: "/contact" }],
+    id: "weather-now", cat: "Websites", status: "live", title: "Weather Now",
+    desc: "Live weather app with a Gradio UI.",
+    long: "Live weather app with a Gradio UI.",
+    tags: ["Python", "Gradio", "API"], ph: "app screenshot",
+    links: [{ label: "View code", href: "https://github.com/AtharvDoiphode/weather-now-gradio-app" }],
   },
   {
-    id: "johns-journey", cat: "AI Videos", title: "John's Journey",
-    desc: "An animated AI fitness series.",
-    tags: ["Cartoon", "Series", "Fitness"], ph: "episode still · 9:16",
-    long: "An animated fitness series following John, made episode by episode with AI tools.",
-    links: [{ label: "Watch series", href: SITE.links.johnfitness }, { label: "Work with me", href: "/contact" }],
+    id: "carto", cat: "Websites", status: "building", title: "Carto",
+    desc: "Multi-stop trip planner with group expense split.",
+    long: "Multi-stop trip planner with group expense split.",
+    tags: ["MERN", "Maps"], ph: "in progress",
+    links: [],
   },
   {
-    id: "client-tracker", cat: "Excel", title: "Business client tracker",
-    desc: "Dashboard for tracking clients, work and payments.",
-    tags: ["Excel", "Dashboard"], ph: "dashboard screenshot",
-    long: "A client tracker with a summary dashboard for a small business, built in Excel.",
-    links: [{ label: "Request one", href: "/contact" }],
+    id: "little-house", cat: "Designs", status: "concept", title: "Little House",
+    desc: "Website concept designed for a local business.",
+    long: "Website concept designed for a local business.",
+    tags: [], ph: "design preview",
+    links: [],
   },
   {
-    id: "habit-tracker", cat: "Excel", title: "Personal habit tracker",
-    desc: "Daily habit tracking with a progress dashboard.",
-    tags: ["Excel", "Dashboard"], ph: "tracker screenshot",
-    long: "A personal habit tracker with daily check-ins and a dashboard that shows progress over time.",
-    links: [{ label: "Request one", href: "/contact" }],
+    id: "rao-textile", cat: "Designs", status: "concept", title: "Rao Textile",
+    desc: "Website concept for a textile factory outlet.",
+    long: "Website concept for a textile factory outlet.",
+    tags: [], ph: "design preview",
+    links: [],
   },
   {
-    id: "droo", cat: "Research", title: "Energy-Aware DROO",
-    desc: "Energy-aware offloading for mobile edge computing.",
-    tags: ["PyTorch", "Python", "MEC"], ph: "results chart",
-    long: "Research on energy-aware deep reinforcement learning for computation offloading in mobile edge computing, trained on 30k channel samples.",
-    links: [{ label: "Get in touch", href: "/contact" }],
+    id: "vconagro", cat: "Client Work", status: "live", title: "VCONAGRO", featured: true, coverUrl: "/work/vconagro-mobile.png",
+    desc: "Irrigation brand product site in 3 languages.",
+    long: "Vijay Agro Industries, Solapur. Products, a crop guide, one-tap call and WhatsApp, English/Hindi/Marathi, and an admin panel so the client never touches code.",
+    tags: ["Next.js", "Supabase", "Admin", "i18n"], ph: "site screenshot",
+    links: [],
+  },
+  {
+    id: "aamrai", cat: "Client Work", status: "live", title: "Aamrai", featured: true, coverUrl: "/work/aamrai.png",
+    desc: "Restaurant site for an Indian kitchen in Tennessee.",
+    long: "Restaurant site for an Indian kitchen in Tennessee.",
+    tags: ["Next.js", "Framer Motion"], ph: "site screenshot",
+    links: [],
+  },
+  {
+    id: "rulio", cat: "YouTube", status: "live", title: "Rulio", featured: true,
+    desc: "Animated story Shorts made in code and Roblox.",
+    long: "Animated story Shorts made in code and Roblox.",
+    tags: [], ph: "Short still · 9:16",
+    links: [{ label: "Watch on YouTube", href: "https://www.youtube.com/@rulio.stories" }],
+  },
+  {
+    id: "kiko-knows", cat: "YouTube", status: "live", title: "Kiko Knows",
+    desc: "Fun-facts Shorts with an original lip-synced mascot.",
+    long: "Fun-facts Shorts with an original lip-synced mascot.",
+    tags: [], ph: "Short still · 9:16",
+    links: [{ label: "Watch on YouTube", href: "https://www.youtube.com/@kikoknowsfacts" }],
+  },
+  {
+    id: "moneyville", cat: "YouTube", status: "live", title: "Moneyville",
+    desc: "Money stories for beginners, as animated reels.",
+    long: "Money stories for beginners, as animated reels.",
+    tags: [], ph: "reel still · 9:16",
+    links: [],
+  },
+  {
+    id: "stickman-video-engine", cat: "YouTube", status: "building", title: "Stickman Video Engine",
+    desc: "Renders stickman videos from a written script.",
+    long: "Renders stickman videos from a written script.",
+    tags: ["Node.js", "Video", "Automation"], ph: "rendered frame",
+    links: [],
   },
 ];
 
 // Mirrors the résumé (public/resume.pdf), newest first.
 export const experience = [
-  { when: "May 2026 – now", org: "Oya Kekars · bakery client", title: "Freelance full-stack developer", desc: "Built and launched a live bakery store with WhatsApp ordering, a JWT-secured admin panel and Cloudinary image uploads. Worked with the owner from brief to launch.", dot: C.coral },
-  { when: "2026 – now", org: "ProductMotion AI", title: "Founder", desc: "AI product and promo videos for 3–4 business clients: brief, scripts and prompts, drafts and revisions on agreed timelines.", dot: C.lilac },
+  { when: "May 2026 – now", org: "Bakery client", title: "Freelance full-stack developer", desc: "Built and launched a live bakery store with WhatsApp ordering, a JWT-secured admin panel and Cloudinary image uploads. Worked with the owner from brief to launch.", dot: C.coral },
+  { when: "2026 – now", org: "NailedItBro", title: "Co-founder", desc: "Digital studio of 4 founders building websites, apps and automation for businesses.", dot: C.lilac },
   { when: "Feb – May 2026", org: "Mobile edge computing", title: "Research internship", desc: "Built an energy-aware extension of the DROO deep reinforcement learning algorithm. Tested on 30,000 wireless channel samples at ~0.03 s per channel, and compared against GA, ACO and DQN.", dot: C.yellow },
   { when: "Jan – May 2025", org: "IBM", title: "Full Stack Software Developer", desc: "Professional certificate in full-stack web development.", dot: C.blue },
   { when: "2026", org: "VIIT, Pune", title: "B.Tech, Computer Science Engineering", desc: "Vishwakarma Institute of Information Technology. CGPA 8.28.", dot: C.green },
@@ -189,9 +244,9 @@ export const skills = [
   { group: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Framer Motion"] },
   { group: "Backend", items: ["Node.js", "Express.js", "REST APIs", "JWT auth", "Socket.IO", "WebRTC"] },
   { group: "Databases", items: ["MongoDB", "MySQL"] },
-  { group: "AI / ML", items: ["PyTorch", "Deep reinforcement learning", "Prompt engineering", "AI video generation", "Scikit-learn (familiar)"] },
+  { group: "AI / ML", items: ["PyTorch", "Deep reinforcement learning", "Prompt engineering", "Scikit-learn (familiar)"] },
   { group: "Data analytics", items: ["Pandas", "NumPy", "Matplotlib", "Seaborn (familiar)", "Power BI (familiar)"] },
-  { group: "Tools & deployment", items: ["Git", "GitHub", "Postman", "Vercel", "Cloudinary", "Figma", "Excel", "Docker (familiar)"] },
+  { group: "Tools & deployment", items: ["Git", "GitHub", "Postman", "Vercel", "Cloudinary", "Figma", "Docker (familiar)"] },
   { group: "AI tools", items: ["Claude", "ChatGPT", "Gemini", "Google Flow"] },
 ];
 
@@ -225,24 +280,12 @@ export const aboutBullets = [
   { t: "IBM-certified full-stack developer, now learning agentic AI with Claude Code.", c: C.lilac },
 ];
 
-export const socialChips = [
-  { name: "GitHub", href: SITE.links.github },
-  { name: "LinkedIn", href: SITE.links.linkedin },
-  { name: "Instagram", href: SITE.links.productmotion },
-];
-
 export const findMe = [
   { name: "GitHub", sub: "Code and projects", g: "GH", c: "#F7F3F5", href: SITE.links.github },
   { name: "LinkedIn", sub: "Experience and updates", g: "in", c: C.blue, href: SITE.links.linkedin },
-  { name: "ProductMotion AI", sub: "Instagram · client enquiries", g: "IG", c: C.lilac, href: SITE.links.productmotion },
-  { name: "John Fitness For U", sub: "Instagram · AI work", g: "IG", c: C.coral, href: SITE.links.johnfitness },
-  { name: "Weblinq", sub: "Instagram · websites and video", g: "IG", c: C.green, href: SITE.links.weblinq },
+  { name: "Rulio", sub: "YouTube · animated stories", g: "YT", c: C.lilac, href: "https://www.youtube.com/@rulio.stories" },
+  { name: "Kiko Knows", sub: "YouTube · fun-facts Shorts", g: "YT", c: C.yellow, href: "https://www.youtube.com/@kikoknowsfacts" },
+  { name: "NailedItBro", sub: "The studio I co-founded", g: "↗", c: C.coral, href: "https://naileditbro.com" },
 ];
 
-export const footIcons = [
-  { g: "GH", label: "GitHub", href: SITE.links.github },
-  { g: "in", label: "LinkedIn", href: SITE.links.linkedin },
-  { g: "IG", label: "Instagram (ProductMotion AI)", href: SITE.links.productmotion },
-];
-
-export const needOptions = ["Website", "AI video", "Excel dashboard", "Instagram setup", "Something else"];
+export const needOptions = ["Website", "App or CRM dashboard", "UI/UX design", "YouTube animation", "Something else"];

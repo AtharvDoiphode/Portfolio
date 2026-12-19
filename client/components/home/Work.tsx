@@ -8,6 +8,7 @@ import { WordHeading } from "@/components/motion/Reveal";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
 
+const tabId = (c: string) => c.toLowerCase().replace(/\s+/g, "-");
 const PAD = "max(clamp(20px,5vw,72px),calc((100% - 1280px)/2 + 72px))";
 
 export function Work() {
@@ -24,6 +25,16 @@ export function Work() {
 
   const step = (d: number) => setOpenId(sameCat[(pos + d + sameCat.length) % sameCat.length].id);
   const close = useCallback(() => setOpenId(null), []);
+  // Tabs pattern: arrow keys / Home / End move between categories; only the selected tab is in the Tab order.
+  const onTabKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const i = categories.indexOf(tab);
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: categories.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const c = categories[(next + categories.length) % categories.length];
+    setTab(c);
+    document.getElementById(`tab-${tabId(c)}`)?.focus();
+  };
   const scrollBy = (left: number) => car.current?.scrollBy({ left, behavior: reduce ? "auto" : "smooth" });
 
   return (
@@ -38,14 +49,17 @@ export function Work() {
           </div>
         </div>
 
-        <div role="tablist" aria-label="Project category" className="mt-8 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Project category" onKeyDown={onTabKey} className="mt-8 flex flex-wrap gap-2">
           {categories.map((c) => {
             const on = tab === c;
             return (
               <button
                 key={c}
                 role="tab"
+                id={`tab-${tabId(c)}`}
                 aria-selected={on}
+                aria-controls="work-panel"
+                tabIndex={on ? 0 : -1}
                 onClick={() => setTab(c)}
                 className={`flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-navy px-5 py-2.5 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 ${on ? "bg-navy text-paper" : "bg-transparent text-navy"}`}
               >
@@ -61,6 +75,9 @@ export function Work() {
         <motion.div
           key={tab}
           ref={car}
+          id="work-panel"
+          role="tabpanel"
+          aria-labelledby={`tab-${tabId(tab)}`}
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0 }}

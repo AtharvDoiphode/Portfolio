@@ -6,9 +6,10 @@ import { api, ApiError, type AdminProject } from "@/lib/admin-api";
 import { Button, Card, Field, MediaUpload, PageHead, Status, TagInput, Toggle, inputCls } from "@/components/admin/ui";
 import { useAdmin } from "@/components/admin/AdminShell";
 
-const CATS = ["Websites", "AI Videos", "Excel", "Research"] as const;
+const CATS = ["Websites", "Designs", "Client Work", "YouTube"] as const;
+const STATUSES = [["live", "Live"], ["building", "In building"], ["concept", "Concept"]] as const;
 const blank: Omit<AdminProject, "id" | "slug" | "order"> = {
-  title: "", cat: "Websites", desc: "", long: "", tags: [], liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "",
+  title: "", cat: "Websites", status: "live", desc: "", long: "", tags: [], liveUrl: "", liveLabel: "", codeUrl: "", codeLabel: "",
   ph: "", coverUrl: "", videoUrl: "", featured: false, published: false,
 };
 
@@ -31,7 +32,7 @@ export default function ProjectEditor() {
         if (!p) return setMsg({ kind: "error", text: "That project no longer exists." });
         const { id: _i, slug: _s, order: _o, ...rest } = p;
         void _i; void _s; void _o;
-        setForm(rest);
+        setForm({ ...rest, status: rest.status ?? "live" });
       })
       .catch((e) => setMsg({ kind: "error", text: e.message }));
   }, [id, isNew]);
@@ -97,6 +98,17 @@ export default function ProjectEditor() {
               ))}
             </div>
           </div>
+          <div className="flex flex-col gap-[7px] text-[13px] font-medium" role="group" aria-label="Status">
+            Status
+            <div className="flex flex-wrap gap-1.5">
+              {STATUSES.map(([v, label]) => (
+                <button key={v} type="button" aria-pressed={form.status === v} onClick={() => set("status", v)}
+                  className={`min-h-10 rounded-full border-[1.5px] px-3.5 text-[13px] whitespace-nowrap ${form.status === v ? "border-navy bg-navy text-paper" : "border-[#DCCFD8] bg-white text-navy"}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
           <Field label="Short description" hint={`${form.desc.length}/200`} error={fields.desc}>
             <input value={form.desc} onChange={(e) => set("desc", e.target.value)} maxLength={200} placeholder="One line for the card" className={inputCls} />
           </Field>
@@ -105,7 +117,7 @@ export default function ProjectEditor() {
           </Field>
           <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))]">
             <Field label="Main button link" error={fields.liveUrl}>
-              <input value={form.liveUrl} onChange={(e) => set("liveUrl", e.target.value)} placeholder="https://… or /contact" className={inputCls} />
+              <input value={form.liveUrl} onChange={(e) => set("liveUrl", e.target.value)} placeholder="https://…" className={inputCls} />
             </Field>
             <Field label="Main button text">
               <input value={form.liveLabel} onChange={(e) => set("liveLabel", e.target.value)} maxLength={40} placeholder="Visit site" className={inputCls} />
